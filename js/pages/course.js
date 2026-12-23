@@ -317,14 +317,24 @@ function renderPage(c, reviews) {
   const activePlanId = PlanService.getActiveId();
   const activePlan = plans.find((p) => p.id === activePlanId) || plans[0];
 
+  const redirectedFrom = courseId !== c.id ? courseId : null;
+
   host.innerHTML = `
+    ${redirectedFrom ? `
+      <div class="callout info" style="margin-bottom: 18px;">
+        ${icon('info')}
+        <div><strong>${esc(redirectedFrom)}</strong> has been updated to <strong>${esc(c.id)}</strong> in the 2027-2028 BYU-Idaho Academic Catalog. Showing the current course page below.</div>
+      </div>
+    ` : ''}
     <div class="course-hero">
       <div>
         <div class="course-hero-code">
           <span class="course-code">${esc(c.id)}</span>
           <span class="mcat-badge ${mcatClass}">${esc(c.mcat)} MCAT</span>
+          ${c.previousCode ? `<span class="badge badge-neutral">Formerly ${esc(c.previousCode)}</span>` : ''}
         </div>
         <h1>${esc(c.title)}</h1>
+        ${c.previousTitle ? `<p class="muted" style="font-size: var(--text-sm); margin: -6px 0 12px;">Formerly titled “${esc(c.previousTitle)}”</p>` : ''}
         <div class="course-meta-row">
           <span>${esc(subject?.name || c.subject)}</span>
           <span>·</span>
@@ -363,11 +373,12 @@ function renderPage(c, reviews) {
           <span class="eyebrow">At a Glance</span>
           <div class="sidebar-kv">
             <div><span>Course code</span><strong>${esc(c.id)}</strong></div>
+            ${c.previousCode ? `<div><span>Former code</span><strong>${esc(c.previousCode)}</strong></div>` : ''}
             <div><span>Category</span><strong>${esc(subject?.short || c.subject)}</strong></div>
             <div><span>Credits</span><strong class="tabular">${c.credits}</strong></div>
             <div><span>Format</span><strong>${esc(formatLabel)}</strong></div>
             <div><span>MCAT relevance</span><strong>${esc(c.mcat)}</strong></div>
-            <div><span>Offering pattern</span><strong>${esc(c.offered)}</strong></div>
+            <div><span>Catalog basis</span><strong>2027-2028</strong></div>
           </div>
         </div>
 

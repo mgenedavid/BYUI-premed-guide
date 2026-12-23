@@ -27,6 +27,7 @@ export function renderCourseCard(course, approvedReviews = []) {
       <div class="course-card-tags">
         <span class="mcat-badge ${mcatClass}">${esc(course.mcat)}</span>
         <span class="format-label">${formatLabel}</span>
+        ${course.previousCode ? `<span class="badge badge-neutral">Formerly ${esc(course.previousCode)}</span>` : ''}
         ${course.profile?.isReferenceTemplate ? '<span class="badge badge-blue">Full guide</span>' : ''}
       </div>
 

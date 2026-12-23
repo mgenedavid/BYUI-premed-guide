@@ -43,6 +43,7 @@ export const ICONS = Object.freeze({
   PH: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)"/></svg>',
   MATH: '<svg viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>',
   SOC: '<svg viewBox="0 0 24 24"><path d="M9.2 4a2.8 2.8 0 0 0-2.8 2.8V8a2.8 2.8 0 0 0 0 5.6v1.6A2.8 2.8 0 0 0 9.2 18c1.5 0 2.8-1.2 2.8-2.8V6.8C12 5.2 10.7 4 9.2 4Zm5.6 0A2.8 2.8 0 0 1 17.6 6.8V8a2.8 2.8 0 0 1 0 5.6v1.6A2.8 2.8 0 0 1 14.8 18c-1.5 0-2.8-1.2-2.8-2.8V6.8C12 5.2 13.3 4 14.8 4Z"/></svg>',
+  ENG: '<svg viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Zm9-11 3 3"/></svg>',
 });
 
 export function icon(name, className = '') {

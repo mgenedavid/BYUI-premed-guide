@@ -42,7 +42,7 @@ export const PATHWAYS = [
       {
         label: 'Year 2 · Semester 2',
         focus: 'Organic Chemistry I + Stats',
-        courses: ['CHEM 351', 'CHEM 351L', 'MATH 221B', 'SOC 111'],
+        courses: ['CHEM 351', 'CHEM 351L', 'STAT 220', 'SOC 111'],
         others: [
           { name: 'Religion / Elective', credits: 2, workload: 2 },
         ],
@@ -144,7 +144,7 @@ export const PATHWAYS = [
       {
         label: 'Semester 3',
         focus: 'Organic Chem I + Stats',
-        courses: ['CHEM 351', 'CHEM 351L', 'MATH 221B'],
+        courses: ['CHEM 351', 'CHEM 351L', 'STAT 220'],
         others: [
           { name: 'GE / Religion', credits: 4, workload: 3 },
         ],
@@ -161,7 +161,7 @@ export const PATHWAYS = [
       {
         label: 'First Term at BYU-Idaho',
         focus: 'Bridge into upper-division pace',
-        courses: ['BIO 375', 'MATH 221B'],
+        courses: ['BIO 275', 'STAT 220'],
         others: [
           { name: 'Transfer/GE or Religion Requirement', credits: 4, workload: 3 },
         ],
@@ -177,7 +177,7 @@ export const PATHWAYS = [
       {
         label: 'Third Term',
         focus: 'Complete Physics + targeted Bio',
-        courses: ['PH 106', 'BIO 378'],
+        courses: ['PH 106', 'BIO 376'],
         others: [
           { name: 'Major / Religion Elective', credits: 4, workload: 3 },
         ],

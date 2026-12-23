@@ -449,7 +449,7 @@ function renderLibrary() {
 
   const list = COURSES.filter((c) => {
     if (!q) return c.subject === activeCategory;
-    return `${c.id} ${c.title} ${SUBJECTS[c.subject]?.name || ''}`.toLowerCase().includes(q);
+    return `${c.id} ${c.previousCode || ''} ${c.title} ${c.previousTitle || ''} ${SUBJECTS[c.subject]?.name || ''}`.toLowerCase().includes(q);
   });
 
   libCount.textContent = q

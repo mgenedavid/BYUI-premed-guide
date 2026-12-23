@@ -80,7 +80,9 @@ function getFilteredCourses() {
     if (query) {
       const haystack = [
         c.id,
+        c.previousCode || '',
         c.title,
+        c.previousTitle || '',
         SUBJECTS[c.subject]?.name || '',
         c.mcat,
         c.overview || '',
