@@ -1,1 +1,87 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><title>About</title></head><body><div data-nav></div><div class="page-head" style="text-align:center"><h1>About This Platform</h1><p>Built to make the pre-med path at BYU-Idaho clearer and more manageable.</p></div><main class="container narrow" style="padding-top:18px"><div class="info-grid" style="grid-template-columns:1fr"><article class="info-card"><h3>Why This Exists</h3><p>Pre-med can feel overwhelming—especially when you're trying to figure out which classes matter, how to balance semesters without burning out, and how to build a sustainable academic schedule. This platform was built because that uncertainty shouldn't be the norm.</p></article><article class="info-card"><h3>What This Helps You Do</h3><p>Use student ratings to understand course difficulty before you enroll. Compare semester workloads and explore sample academic pathways. Make more informed decisions using the experiences of students who've already been there.</p></article><article class="info-card" style="background:#eef5fb"><h3>Our Hope for You</h3><p>We hope this platform helps you feel more confident in your path, make better decisions, and avoid unnecessary stress along the way. We wish you the best as you move forward toward medical school.</p></article></div></main><div data-foot></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · BYUI Pre-Med Course Guide</title>
+  <meta name="description" content="Learn about the student-led mission, three-person team, advisor collaboration, and focused scope of the BYUI Pre-Med Course Guide.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div data-nav></div>
+
+  <main id="main-content">
+    <div class="page-header narrow centered">
+      <span class="eyebrow">About the Project</span>
+      <h1>Built to Make Pre-Med Planning Clearer</h1>
+      <p>An independent student initiative helping BYU-Idaho pre-med students make more informed course and semester decisions.</p>
+    </div>
+
+    <div class="container narrow" style="padding-top: 8px;">
+      <div class="content-stack">
+        <section class="panel">
+          <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 10px;">The Problem We Are Solving</h2>
+          <p style="color: var(--ink-soft);">
+            Many pre-med students — especially freshmen — start college without realistic context on how demanding
+            science courses feel, which combinations create heavy semesters, or how to space challenging coursework
+            evenly across their degree. Traditional planners focus on graduation checklists; our goal is to pair
+            planning tools with real academic context so students avoid stacking too many difficult sciences late.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 10px;">Our Team</h2>
+          <p style="color: var(--ink-soft); font-size: var(--text-sm);">
+            This project began independently and is being developed collaboratively with input from pre-med academic advising conversations.
+          </p>
+          <div class="team-grid">
+            <div class="team-card">
+              <h3>Project Lead &amp; Content</h3>
+              <p>Product direction, student experience, academic course profiles, UI design, and advisor communication.</p>
+            </div>
+            <div class="team-card">
+              <h3>Statistics &amp; Methods</h3>
+              <p>Statistical analysis, confounder adjustment, uncertainty reporting, and validation methodology.</p>
+            </div>
+            <div class="team-card">
+              <h3>Data &amp; Development</h3>
+              <p>Data engineering, interpretable modeling when justified, and scalable web development.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 8px;">Intentional Focus</h2>
+          <p style="color: var(--ink-soft); font-size: var(--text-sm);">
+            Every feature exists to solve a concrete undergraduate planning problem. We are intentionally <strong>not</strong> building:
+          </p>
+          <ul class="clean-list">
+            <li>A comprehensive MCAT prep platform or medical school application tracker.</li>
+            <li>A medical school acceptance probability calculator based on incomplete data.</li>
+            <li>A social network or mandatory account system for browsing courses.</li>
+          </ul>
+        </section>
+
+        <div class="callout info">
+          <div>
+            <strong>Independent initiative:</strong> This website is not an official BYU-Idaho product and does not replace
+            official university advising, catalog requirements, or institutional policies.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div data-foot></div>
+  <script type="module">
+    import { initLayout } from './js/components/layout.js';
+    initLayout('');
+  </script>
+</body>
+</html>

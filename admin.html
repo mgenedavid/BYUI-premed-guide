@@ -1,1 +1,50 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><title>Admin Prototype</title></head><body><div data-nav></div><div class="page-head"><span class="eyebrow">Prototype moderation</span><h1>Review Moderation</h1><p>This static build demonstrates the moderation workflow. Production admin access must move to authenticated server-side authorization.</p></div><main class="container" style="padding-top:18px"><div id="adminReviews"></div></main><div data-foot></div><script src="app.js"></script><script>function draw(){let a=getReviews();adminReviews.innerHTML=a.length?a.map(r=>`<article class="review"><b>${r.course}</b> · <span class="tag">${r.status}</span><p>${esc(r.advice)}</p><button class="btn primary" onclick="setStatus(${r.id},'approved')">Approve</button> <button class="btn soft" onclick="setStatus(${r.id},'rejected')">Reject</button> <button class="btn soft" onclick="removeReview(${r.id})">Delete</button></article>`).join(''):'<div class="panel">No submitted reviews yet.</div>'}function setStatus(id,s){let a=getReviews(),r=a.find(x=>x.id===id);if(r)r.status=s;setReviews(a);draw()}function removeReview(id){setReviews(getReviews().filter(x=>x.id!==id));draw()}draw();</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Moderation Prototype · BYUI Pre-Med Course Guide</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/course.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div data-nav></div>
+
+  <main id="main-content">
+    <div class="page-header">
+      <span class="eyebrow">Unlinked Prototype Tool</span>
+      <h1>Review Moderation Queue</h1>
+      <p>Demonstrates the moderation workflow locally. This page is intentionally excluded from public navigation.</p>
+    </div>
+
+    <div class="container" style="padding-top: 4px;">
+      <div class="callout danger" style="margin-bottom: 24px;">
+        <div>
+          <strong>Not securely authenticated.</strong> This static prototype moderates only your browser’s localStorage.
+          Production deployment must move reviews and moderator actions to a backend enforcing authenticated
+          server-side authorization (see <code>docs/ARCHITECTURE.md</code> and <code>supabase/schema.sql</code>).
+        </div>
+      </div>
+
+      <section class="admin-stats" id="admin-stats" aria-label="Moderation queue counts"></section>
+
+      <div class="admin-toolbar">
+        <div class="chip-group" id="admin-filters" role="group" aria-label="Filter reviews by status"></div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-export-reviews">Export Reviews JSON</button>
+      </div>
+
+      <section id="admin-list" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <div data-foot></div>
+  <script type="module" src="js/pages/admin.js"></script>
+</body>
+</html>

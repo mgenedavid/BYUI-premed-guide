@@ -1,24 +1,29 @@
-# BYUI Pre-Med Course Guide — V3
+# BYUI Pre-Med Course Guide — V5.0 (Development Branch)
 
-A polished static prototype for the next version of the BYUI Pre-Med planning platform.
+An independent, free, student-built academic planning platform helping BYU-Idaho pre-med students understand course expectations, learn from peers, and build balanced semesters alongside academic advising.
 
-## Included now
-- Redesigned responsive homepage and unified design system
-- About and Trust & Transparency pages
-- Course browser with search, subject filters, MCAT filters, sorting, and BIO 240 Neurobiology
-- Rich course detail pages that become more informative as approved ratings accumulate
-- Streamlined rating form and moderation prototype
-- Rebuilt Path Planner with 4 years, drag/drop pre-med courses, manual religion/GE/elective/major courses, total credit + workload estimates, planning targets, alternate-plan copy, autosave, and print/PDF support
-- Dashboard connected to saved planner data
-- Road to Medical School overview
-- Resources/Future Tools page
-- YouTube footer link
-- Reduced-motion support and responsive layouts
+> **Branch notice:** This is the upgraded V5.0 development branch (`feat/v5-platform-upgrade`). Production (`main`) has not been modified.
 
-## Important production notes
-This is still a static GitHub Pages-compatible build. Planner/review data uses browser localStorage. It intentionally does **not** fake secure authentication. Before public production use, move accounts, reviews, moderation, planner data, and experience tracking to a real backend with authenticated authorization (for example Supabase or another appropriate service).
+## What’s Included
+- **Editorial Academic Homepage** — Clean focus on two primary tools (**Course Guide** and **Semester Planner**) and five core academic categories.
+- **Course Guide (`courses.html` & `course.html`)** — 40 courses with live URL-synced search, filters (subject, MCAT relevance, lecture/lab), sorting, and the full **BIO 180** reference profile (5 units, grading breakdown, study resources, planning advice).
+- **Dual-Track Transparency** — Strictly separates **Official Prerequisites** from optional **Recommended Academic Preparation**, and **Student-Reported Experience** from future **Historical Academic Outcomes** (no fabricated data).
+- **Upgraded Semester Planner (`planner.html`)** — Starts with one semester; add/rename/remove terms, drag courses from the wide multi-column library or between semesters, manage custom courses, save & compare **Plan A vs. Plan B**, import/export JSON, and print advisor-ready handouts.
+- **Academic Pathways (`roadmap.html`)** — Five illustrative starting schedules, each loadable directly into the Semester Planner.
+- **Student Reviews & Moderation Prototype (`rate.html`, unlinked `admin.html`)** — Captures ratings, weekly study hours, term, concurrent science courses, and practical advice behind a clean backend adapter (`js/services/store.js`).
+- **Supabase-Ready Backend Blueprint** — `supabase/schema.sql` with Row-Level Security policies, moderator RBAC, and `n >= 10` k-anonymity guards.
 
-Course catalog facts in this prototype are not guaranteed current. Verify course numbers, titles, credits, prerequisites, offering patterns, and MCAT mappings against official/current sources before representing them as authoritative.
+## Run Locally
+Serve over HTTP (required for ES modules):
+```bash
+python3 -m http.server 8000
+```
+Open `http://localhost:8000`.
 
-## Deploy
-Upload the contents of this folder to the root of the existing GitHub repository and commit to `main`. GitHub Pages can continue deploying from `main / (root)`.
+## Documentation
+- [Architecture & Backend Recommendation](docs/ARCHITECTURE.md)
+- [V4.1 → V5.0 Changelog](docs/CHANGELOG.md)
+- [Deployment & Supabase Setup Guide](docs/DEPLOYMENT.md)
+
+## Disclaimer
+This is an independent student-built resource, **not** an official BYU-Idaho website. Always verify course numbers, credits, prerequisites, and graduation requirements with official university advising and the current catalog.

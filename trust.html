@@ -1,1 +1,81 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><title>Trust & Transparency</title></head><body><div data-nav></div><div class="page-head" style="text-align:center"><h1>Trust and Transparency</h1><p>What this platform is, how it works, and how to use it responsibly.</p></div><main class="container narrow" style="padding-top:18px"><div class="info-grid" style="grid-template-columns:1fr"><article class="info-card"><h3>Independent Resource</h3><p>This platform is a student-built resource and is not officially affiliated with BYU-Idaho. For official requirements, always refer to university advising and the current course catalog.</p></article><article class="info-card"><h3>Use as a Guide, Not a Rulebook</h3><p>Course ratings and workload estimates are based on student experiences. Use them to guide your decisions—not replace advising, official requirements, or personal judgment.</p></article><article class="info-card"><h3>Planning Estimates</h3><p>Prototype workload calculations use illustrative estimates, not historical outcome data. Reviews and moderation are stored only in this browser. Your ideal path can vary based on your goals, schedule, mission or gap years, transfer credit, major, and application timing.</p></article></div></main><div data-foot></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trust &amp; Transparency · BYUI Pre-Med Course Guide</title>
+  <meta name="description" content="Our commitment to academic responsibility, FERPA privacy safeguards, statistical integrity, and honest communication of prototype limitations.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div data-nav></div>
+
+  <main id="main-content">
+    <div class="page-header narrow centered">
+      <span class="eyebrow">Trust &amp; Transparency</span>
+      <h1>Data Ethics &amp; Methodology</h1>
+      <p>How this platform operates today, how we protect student privacy, and the standards required before publishing historical academic insights.</p>
+    </div>
+
+    <div class="container narrow" style="padding-top: 8px;">
+      <div class="content-stack">
+        <section class="panel">
+          <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 10px;">Current Prototype Limitations</h2>
+          <ul class="clean-list">
+            <li><strong>Browser-local storage:</strong> In this static GitHub Pages prototype, submitted reviews and semester plans are stored only in your browser’s localStorage.</li>
+            <li><strong>Illustrative workload defaults:</strong> When a course has no approved student reviews yet, the Semester Planner uses rough illustrative defaults — not historical university data.</li>
+            <li><strong>Independent status:</strong> This site is student-built and is not an official BYU-Idaho advising portal. Always confirm prerequisites and graduation requirements in the official catalog.</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 10px;">Privacy &amp; FERPA Commitments</h2>
+          <ul class="clean-list">
+            <li>Obtain formal institutional authorization before accessing any historical academic records.</li>
+            <li>Use university-approved storage and processing environments with strict access control.</li>
+            <li>Never upload confidential records to public GitHub repositories or unauthorized AI services.</li>
+            <li>Suppress aggregate cells below a privacy threshold (e.g. <code>n &lt; 10</code>) to prevent student re-identification.</li>
+            <li>Allow academic advisors and appropriate university personnel to review findings prior to publication.</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 8px;">Statistical &amp; Analytical Standards</h2>
+          <p style="color: var(--ink-soft); font-size: var(--text-sm);">
+            We prefer interpretable, well-validated statistical models over complex black-box algorithms. Historical associations are never presented as causal guarantees.
+          </p>
+          <ol class="pipeline-steps">
+            <li><b>1</b><span>Clean and audit authorized institutional data</span></li>
+            <li><b>2</b><span>Run exploratory &amp; descriptive statistical analysis</span></li>
+            <li><b>3</b><span>Identify consistent, meaningful course patterns</span></li>
+            <li><b>4</b><span>Adjust for prior GPA, credits, term &amp; total load</span></li>
+            <li><b>5</b><span>Build interpretable models where appropriate</span></li>
+            <li><b>6</b><span>Use ML only when it adds verified practical value</span></li>
+            <li><b>7</b><span>Validate across independent student cohorts</span></li>
+            <li><b>8</b><span>Publish clearly with sample sizes &amp; caveats</span></li>
+          </ol>
+        </section>
+
+        <section class="panel">
+          <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 8px;">Separating Distinct Measurements</h2>
+          <p style="color: var(--ink-soft); font-size: var(--text-sm);">
+            Perceived difficulty, weekly study hours, and historical grades measure different things. A course with a high average grade can still demand significant time every week. On every course page, subjective student experience and future objective historical outcomes remain strictly separated — and official prerequisites remain clearly distinct from optional recommended preparation.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div data-foot></div>
+  <script type="module">
+    import { initLayout } from './js/components/layout.js';
+    initLayout('');
+  </script>
+</body>
+</html>

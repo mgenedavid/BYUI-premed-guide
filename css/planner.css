@@ -1,0 +1,652 @@
+/* ==========================================================================
+   Semester Planner Workspace
+   Compact semester timeline on the left, wide multi-column course picker on right.
+   ========================================================================== */
+
+.planner-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 14px 18px;
+  margin-bottom: var(--sp-5);
+  box-shadow: var(--shadow-xs);
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.plan-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.plan-switcher select {
+  padding: 8px 12px;
+  border: 1px solid #c3d0de;
+  border-radius: var(--r-sm);
+  background: var(--surface-alt);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--navy-900);
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 170px;
+}
+
+.save-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--green-700);
+}
+
+/* Main two-column workspace */
+.planner-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.planner-terms-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Semester card */
+.semester-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.semester-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.semester-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.semester-title-input {
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  padding: 3px 6px;
+  border-radius: 6px;
+  min-width: 0;
+  width: 100%;
+  max-width: 220px;
+}
+
+.semester-title-input:hover {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.semester-title-input:focus {
+  outline: none;
+  border-color: var(--blue-600);
+  background: var(--surface);
+}
+
+.semester-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.semester-remove-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.semester-remove-btn:hover {
+  background: var(--red-100);
+  color: var(--red-700);
+}
+
+.semester-stats {
+  padding: 12px 18px 8px;
+}
+
+.semester-stats-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.semester-stats-row strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.load-bar {
+  height: 6px;
+  background: #e8eef4;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.load-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--green-700);
+  transition: width var(--t-base) var(--ease), background var(--t-fast);
+}
+
+.load-bar > i.moderate {
+  background: #c47400;
+}
+
+.load-bar > i.heavy {
+  background: var(--red-700);
+}
+
+.semester-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 18px 8px;
+}
+
+.term-alert {
+  font-size: var(--text-xs);
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: var(--amber-100);
+  color: #703d00;
+  border: 1px solid var(--amber-200);
+}
+
+.term-alert.info {
+  background: var(--blue-50);
+  color: var(--blue-900);
+  border-color: var(--blue-200);
+}
+
+.dropzone {
+  padding: 10px 14px 14px;
+  min-height: 108px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background var(--t-fast), border-color var(--t-fast);
+  border: 2px solid transparent;
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+}
+
+.dropzone.drag-over {
+  background: var(--blue-50);
+  border-color: var(--blue-500);
+  border-style: dashed;
+}
+
+.dropzone-empty {
+  border: 1.5px dashed #c4d0dd;
+  border-radius: var(--r-md);
+  padding: 20px 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* Course chip inside a semester */
+.planned-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  border-left: 3.5px solid var(--blue-700);
+  border-radius: var(--r-sm);
+  cursor: grab;
+  transition: box-shadow var(--t-fast), transform var(--t-fast);
+}
+
+.planned-item:hover {
+  box-shadow: var(--shadow-xs);
+}
+
+.planned-item.is-other {
+  background: #f6f4fb;
+  border-color: #d9d3eb;
+  border-left-color: #6b5aa6;
+}
+
+.planned-item.is-lab {
+  background: #f3f9f6;
+  border-color: #c6e6d8;
+  border-left-color: var(--green-700);
+}
+
+.planned-drag {
+  color: var(--subtle);
+  flex-shrink: 0;
+  cursor: grab;
+}
+
+.planned-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.planned-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.planned-code {
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--navy-900);
+}
+
+.planned-code a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.planned-code a:hover {
+  color: var(--blue-700);
+  text-decoration: underline;
+}
+
+.planned-title {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.planned-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.planned-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.item-icon-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.item-icon-btn:hover {
+  background: rgba(14, 30, 54, 0.08);
+  color: var(--navy-900);
+}
+
+.item-icon-btn.remove:hover {
+  background: var(--red-100);
+  color: var(--red-700);
+}
+
+/* Course Combination Analysis scaffold card */
+.insights-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-xs);
+}
+
+.insights-card h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.insights-card p {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.insights-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.insights-metric {
+  background: var(--surface-alt);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm);
+  padding: 10px;
+  text-align: center;
+}
+
+.insights-metric strong {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--navy-900);
+}
+
+.insights-metric span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* Right Column: Wide Multi-Column Course Library */
+.planner-library-col {
+  position: sticky;
+  top: calc(var(--nav-h) + 18px);
+  min-width: 0;
+}
+
+.library-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-xs);
+}
+
+.library-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.library-head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+.library-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.library-cats button {
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--ink-soft);
+  border-radius: var(--r-sm);
+  padding: 6px 11px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.library-cats button:hover {
+  border-color: var(--blue-500);
+  color: var(--blue-800);
+}
+
+.library-cats button[aria-pressed="true"] {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: #fff;
+}
+
+.library-target-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  border-radius: var(--r-sm);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.library-target-row label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.library-target-row select {
+  padding: 6px 10px;
+  border: 1px solid var(--blue-200);
+  border-radius: 6px;
+  background: #fff;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.library-subnote {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding: 2px 4px 4px 0;
+  align-content: start;
+}
+
+.lib-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 11px 12px;
+  cursor: grab;
+  transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+  min-width: 0;
+}
+
+.lib-card:hover {
+  border-color: var(--blue-500);
+  background: var(--blue-50);
+  box-shadow: var(--shadow-xs);
+}
+
+.lib-card.in-plan {
+  background: #f5f8fa;
+  border-style: dashed;
+}
+
+.lib-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.lib-card-top .course-code {
+  font-size: 0.84rem;
+}
+
+.lib-add-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--blue-200);
+  background: var(--blue-50);
+  color: var(--blue-700);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.lib-add-btn:hover {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: #fff;
+}
+
+.lib-card-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  line-height: 1.28;
+}
+
+.lib-card-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Plan Comparison Table inside modal */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  margin-top: 12px;
+}
+
+.compare-table th,
+.compare-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.compare-table th {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: var(--surface-alt);
+}
+
+.add-term-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 1380px) {
+  .library-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .planner-workspace {
+    grid-template-columns: 1fr;
+  }
+  .planner-library-col {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .library-grid {
+    grid-template-columns: 1fr;
+  }
+  .insights-metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media print {
+  .planner-toolbar,
+  .planner-library-col,
+  .semester-remove-btn,
+  .planned-actions,
+  .planned-drag,
+  .add-term-row {
+    display: none !important;
+  }
+  .planner-workspace {
+    display: block;
+  }
+  .semester-card {
+    margin-bottom: 14px;
+    break-inside: avoid;
+    box-shadow: none;
+    border-color: #999;
+  }
+  .planned-item {
+    background: #f5f5f5;
+    border-color: #999;
+  }
+}

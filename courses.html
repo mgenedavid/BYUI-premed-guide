@@ -1,1 +1,75 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><title>Browse Courses</title></head><body><div data-nav></div><div class="page-head"><span class="eyebrow">Course Guide</span><h1>Pre-Med Courses</h1><p>Search, compare, and learn from students who've already taken the class.</p></div><main class="container" style="padding-top:18px"><div class="filterbox"><div class="searchbar"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><input id="search" placeholder="Search courses by name, code, or description..."></div><div class="filters"><b>Filters:</b><button class="chip active" data-s="all">All</button><button class="chip" data-s="BIO">Biology</button><button class="chip" data-s="CHEM">Chemistry</button><button class="chip" data-s="PH">Physics</button><button class="chip" data-s="MATH">Math & Statistics</button><button class="chip" data-s="SOC">Behavioral & Social</button><select id="mcat"><option value="all">All MCAT Levels</option><option>Core</option><option>Helpful</option><option>Low Connection</option><option>Not Tested</option></select><select id="sort"><option value="code">Course Code</option><option value="title">Course Name</option><option value="credits">Credits</option></select></div></div><p id="count" class="muted"></p><div id="grid" class="course-grid"></div></main><div data-foot></div><script src="app.js"></script><script src="courses.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Guide · BYUI Pre-Med Course Guide</title>
+  <meta name="description" content="Search and filter 40+ BYU-Idaho pre-med courses across Biology, Chemistry, Physics, Math & Statistics, and Behavioral & Social Sciences.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/courses.css">
+</head>
+<body>
+  <div data-nav></div>
+
+  <main id="main-content">
+    <div class="page-header">
+      <span class="eyebrow">Course Guide</span>
+      <h1>Pre-Med Courses</h1>
+      <p>Search by course code, title, or subject. Open any course to inspect details, prerequisites, and moderated student reviews.</p>
+    </div>
+
+    <div class="container" style="padding-top: 8px;">
+      <section class="filter-panel" aria-label="Course filters">
+        <div class="searchbar">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          </span>
+          <input id="search" type="search" placeholder="Search courses (e.g. BIO 180, Organic Chemistry, Genetics)..." aria-label="Search courses">
+          <button type="button" class="clear-btn" id="clear-search" hidden aria-label="Clear search">×</button>
+        </div>
+
+        <div class="filter-row">
+          <div class="chip-group" id="subject-chips" role="group" aria-label="Filter by academic category"></div>
+
+          <div class="filter-selects">
+            <select id="mcat" aria-label="Filter by MCAT relevance">
+              <option value="all">All MCAT levels</option>
+              <option value="Core">Core</option>
+              <option value="Helpful">Helpful</option>
+              <option value="Low Connection">Low Connection</option>
+              <option value="Not Tested">Not Tested</option>
+            </select>
+            <select id="format" aria-label="Filter by course format">
+              <option value="all">Lecture &amp; lab</option>
+              <option value="lecture">Lecture only</option>
+              <option value="lab">Lab only</option>
+              <option value="combined">Combined</option>
+            </select>
+            <select id="sort" aria-label="Sort courses">
+              <option value="code">Sort: Course code</option>
+              <option value="title">Sort: Course name</option>
+              <option value="credits">Sort: Credits (high–low)</option>
+              <option value="difficulty">Sort: Reviewed difficulty</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div class="results-bar">
+        <span id="results-count" class="tabular"></span>
+        <button type="button" class="btn btn-outline btn-sm" id="clear-all" hidden>Clear filters</button>
+      </div>
+
+      <section id="course-grid" class="course-grid" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <div data-foot></div>
+  <script type="module" src="js/pages/courses.js"></script>
+</body>
+</html>

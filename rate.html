@@ -1,1 +1,88 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><title>Rate Course</title></head><body><div data-nav></div><main class="container narrow"><a id="back" class="muted">← Back to course</a><div class="page-head" style="padding-left:0"><span class="eyebrow">Share your experience</span><h1><span id="code"></span> · <span id="title"></span></h1><p>Your review enters moderation before appearing publicly. Focus on the course experience, not personal attacks.</p></div><form id="form" class="form-card"><div id="ratingFields" class="form-grid"></div><div class="form-grid" style="margin-top:20px"><div class="field"><label>Average hours per week outside class *</label><input required type="number" name="workload" min="0" max="40" placeholder="e.g. 6"></div><div class="field"><label>Would you recommend this course?</label><select name="recommend"><option value="yes">Yes</option><option value="">No</option></select></div></div><div class="field" style="margin-top:20px"><label>What should another student know? *</label><textarea required name="advice" placeholder="Study strategies, workload patterns, what surprised you, or what helped you succeed..."></textarea></div><button class="btn primary" style="margin-top:20px">Submit for Moderation</button><p id="msg"></p></form></main><div data-foot></div><script src="app.js"></script><script src="rate.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit a Course Review · BYUI Pre-Med Course Guide</title>
+  <meta name="description" content="Share practical feedback about course difficulty, exams, weekly study hours, and concurrent science courses to help future BYU-Idaho pre-med students.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/course.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div data-nav></div>
+
+  <main id="main-content" class="container narrow">
+    <a id="back-link" href="courses.html" class="breadcrumb">← Back to course</a>
+
+    <div class="page-header" style="padding: 0 0 24px;">
+      <span class="eyebrow">Share Your Experience</span>
+      <h1><span id="course-code"></span> · <span id="course-title"></span></h1>
+      <p>Focus on practical course expectations and study habits — not personal commentary about individual professors. Every submission enters moderation before appearing publicly.</p>
+    </div>
+
+    <form id="review-form" class="form-panel">
+      <!-- Anti-spam honeypot -->
+      <div class="honeypot" aria-hidden="true">
+        <label for="website-url">Leave blank</label>
+        <input type="text" id="website-url" name="website_url" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div id="rating-fields" class="form-grid-2"></div>
+
+      <div class="form-grid-2" style="margin-top: 22px;">
+        <div class="field">
+          <label for="workload">Average weekly study hours outside class *</label>
+          <span class="hint">Include homework, reading, lab prep, and exam review.</span>
+          <input id="workload" name="workload" type="number" min="0" max="40" step="0.5" required placeholder="e.g. 6">
+        </div>
+        <div class="field">
+          <label for="term">Term taken (optional)</label>
+          <span class="hint">Helps account for Fall / Winter / Spring pacing.</span>
+          <input id="term" name="term" type="text" maxlength="24" placeholder="e.g. Fall 2026">
+        </div>
+      </div>
+
+      <div class="field" style="margin-top: 22px;">
+        <label for="recommend">Would you recommend how to prepare for this course?</label>
+        <select id="recommend" name="recommend">
+          <option value="yes">Yes — I would recommend this course / timing</option>
+          <option value="no">No — I would advise caution or different timing</option>
+        </select>
+      </div>
+
+      <div class="field" style="margin-top: 22px;">
+        <label for="concurrent-search">Other science courses taken during the same semester (optional)</label>
+        <span class="hint">Helps future students interpret workload in context of your full schedule.</span>
+        <div class="concurrent-picker">
+          <input id="concurrent-search" type="search" placeholder="Filter science courses (e.g. CHEM 105, PH 105)..." style="padding: 8px 10px; font-size: var(--text-sm);">
+          <div class="concurrent-chips" id="concurrent-chips" role="group" aria-label="Select concurrent science courses"></div>
+          <p class="hint" id="concurrent-summary" style="margin-top: 10px;">None selected</p>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top: 22px;">
+        <label for="advice">Practical advice for future students *</label>
+        <span class="hint">What surprised you? Which study resources helped most? How would you pace the semester?</span>
+        <textarea id="advice" name="advice" required maxlength="1500" minlength="20" placeholder="Share specific study strategies, workload spikes, and tips for succeeding..."></textarea>
+        <div class="char-count tabular" id="char-count">0 / 1500</div>
+      </div>
+
+      <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+        <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">Submit for Moderation</button>
+        <span class="muted" style="font-size: var(--text-xs);">No account required. Prototype stores data in this browser.</span>
+      </div>
+
+      <div id="submit-msg"></div>
+    </form>
+  </main>
+
+  <div data-foot></div>
+  <script type="module" src="js/pages/rate.js"></script>
+</body>
+</html>

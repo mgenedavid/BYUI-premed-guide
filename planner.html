@@ -1,1 +1,182 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><title>Semester Planner</title></head><body><div data-nav></div><div class="page-head"><span class="eyebrow">Semester Planner</span><h1>Build a balanced semester</h1><p>Explore course combinations. Workload estimates are illustrative, not validated predictions of grades or failure.</p></div><main class="container" style="padding-top:18px"><div class="planner-toolbar"><button class="btn primary" id="addOther">+ Add Other Course</button><button class="btn soft" id="addSemester">+ Add Semester</button><button class="btn soft" id="duplicate">Save Copy</button><button class="btn soft" onclick="window.print()">Print / Save PDF</button><span class="saved" id="saved">Saved automatically ✓</span></div><div class="planner-shell"><section class="planner-main"><div id="years"></div></section><aside class="planner-side"><div class="side-card"><h3>Add a pre-med course</h3><div class="searchbar"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><input id="libSearch" placeholder="Search courses..."></div><div id="libCategories" class="lib-categories" aria-label="Course categories"></div><div class="library-target"><label for="targetTerm">Add to</label><select id="targetTerm"></select></div><p class="muted library-help">Drag a course into a semester or use its + button. Search covers all categories.</p><p id="libCount" class="muted library-count"></p><div class="library-list" id="library"></div></div></aside></div></main><dialog id="otherDialog"><form method="dialog" class="form-card"><h2>Add another course</h2><div class="field"><label>Course / requirement</label><input id="otherName" placeholder="REL 225 · Foundations of the Restoration"></div><div class="form-grid"><div class="field"><label>Credits</label><input id="otherCredits" type="number" min="0" max="8" value="2"></div><div class="field"><label>Expected workload</label><select id="otherLoad"><option value="2">Light</option><option value="4" selected>Moderate</option><option value="7">Heavy</option></select></div></div><div class="field"><label>Semester</label><select id="otherTerm"></select></div><button class="btn primary" id="saveOther">Add to plan</button><button class="btn soft">Cancel</button></form></dialog><div data-foot></div><script src="app.js"></script><script src="planner.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semester Planner · BYUI Pre-Med Course Guide</title>
+  <meta name="description" content="Build balanced semesters, compare Plan A vs. Plan B, combine pre-med courses with GE and religion requirements, and print clean advising handouts.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/planner.css">
+</head>
+<body>
+  <div data-nav></div>
+
+  <main id="main-content">
+    <div class="page-header">
+      <span class="eyebrow">Semester Planner</span>
+      <h1>Build a Balanced Semester</h1>
+      <p>Organize pre-med, religion, GE, and elective coursework together. Workload hours use approved student averages when available, or clearly marked illustrative estimates otherwise.</p>
+    </div>
+
+    <div class="container" style="padding-top: 8px;">
+      <div class="planner-toolbar">
+        <div class="toolbar-group">
+          <div class="plan-switcher">
+            <label for="plan-select" class="sr-only">Active plan</label>
+            <select id="plan-select"></select>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-rename-plan">Rename</button>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="btn-duplicate-plan">Save Copy</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-compare">Compare Plans</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-delete-plan">Delete</button>
+        </div>
+
+        <div class="toolbar-group">
+          <span class="save-status" id="save-status">Saved locally</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-import">Import JSON</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-export">Export JSON</button>
+          <button type="button" class="btn btn-navy btn-sm" id="btn-print">Print / PDF</button>
+          <input type="file" id="import-file" accept="application/json" hidden>
+        </div>
+      </div>
+
+      <div class="planner-workspace">
+        <section class="planner-terms-col" aria-label="Planned semesters">
+          <div class="add-term-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-semester">+ Add Semester</button>
+            <button type="button" class="btn btn-soft btn-sm" id="btn-add-other">+ Add Custom Course</button>
+          </div>
+
+          <div id="terms-host" style="display: flex; flex-direction: column; gap: 16px;"></div>
+
+          <section class="insights-card" id="insights-host" aria-label="Plan summary"></section>
+        </section>
+
+        <aside class="planner-library-col" aria-label="Course library">
+          <div class="library-panel">
+            <div class="library-head">
+              <h2>Course Library</h2>
+              <span class="muted" style="font-size: var(--text-xs);" id="lib-count"></span>
+            </div>
+
+            <div class="searchbar">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+              </span>
+              <input id="lib-search" type="search" placeholder="Search all 40 courses (e.g. CHEM 106)..." aria-label="Search course library">
+              <button type="button" class="clear-btn" id="lib-clear" hidden aria-label="Clear library search">×</button>
+            </div>
+
+            <div class="library-cats" id="lib-cats" role="group" aria-label="Filter library by category"></div>
+
+            <div class="library-target-row">
+              <label for="target-term">Click “+” adds to:</label>
+              <select id="target-term"></select>
+            </div>
+
+            <p class="library-subnote">Drag courses into any semester, drag between semesters to rearrange, or use the + button.</p>
+
+            <div class="library-grid" id="lib-grid"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Custom Course Modal -->
+  <dialog id="other-dialog" class="modal" aria-labelledby="other-dialog-title">
+    <form id="other-form" class="modal-body">
+      <div class="modal-head">
+        <h2 id="other-dialog-title">Add custom course</h2>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <div class="content-stack" style="gap: 14px;">
+        <div class="field">
+          <label for="other-name">Course / requirement *</label>
+          <input id="other-name" required placeholder="e.g. REL 225 · Foundations of the Restoration">
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="other-credits">Credits *</label>
+            <input id="other-credits" type="number" min="0" max="8" step="0.5" value="2" required>
+          </div>
+          <div class="field">
+            <label for="other-load">Expected weekly study hrs</label>
+            <select id="other-load">
+              <option value="2">Light (~2 hrs/wk)</option>
+              <option value="4" selected>Moderate (~4 hrs/wk)</option>
+              <option value="7">Heavy (~7 hrs/wk)</option>
+              <option value="10">Very heavy (~10 hrs/wk)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="other-term">Semester</label>
+          <select id="other-term"></select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary" id="other-submit-btn">Add to semester</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Compare Plans Modal -->
+  <dialog id="compare-dialog" class="modal" style="max-width: 680px;" aria-labelledby="compare-title">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 id="compare-title">Compare Saved Plans</h2>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <p class="muted" style="font-size: var(--text-sm);">
+        Use “Save Copy” to duplicate your current plan and test alternative course distributions side by side.
+      </p>
+      <div style="overflow-x: auto;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Plan</th>
+              <th>Terms</th>
+              <th>Credits</th>
+              <th>Science</th>
+              <th>Total Est. Hrs</th>
+              <th>Peak Term Hrs</th>
+            </tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" data-close-dialog>Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Rename Plan Modal -->
+  <dialog id="rename-plan-dialog" class="modal" aria-labelledby="rename-plan-title">
+    <form id="rename-plan-form" class="modal-body">
+      <div class="modal-head">
+        <h2 id="rename-plan-title">Rename Plan</h2>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <div class="field">
+        <label for="rename-plan-input">Plan name</label>
+        <input id="rename-plan-input" required maxlength="50">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save name</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div data-foot></div>
+  <script type="module" src="js/pages/planner.js"></script>
+</body>
+</html>
