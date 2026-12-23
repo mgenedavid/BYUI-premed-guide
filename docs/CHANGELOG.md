@@ -1,6 +1,6 @@
-# Changelog — V4.1 → V5.0 (Development Branch)
+# Changelog — V4.1 → V5.0
 
-All changes were made on branch `feat/v5-platform-upgrade`. The `main` branch and live production site were **not** modified.
+Built on branch `feat/v5-platform-upgrade` and merged into `main`. The previous V4.1 state is preserved on branch `v4.1-backup`.
 
 ## Audit Issues Fixed from V4.1
 1. **Unreadable minified files:** Replaced 1–2 line minified HTML/CSS/JS with clean, modular, documented source files.

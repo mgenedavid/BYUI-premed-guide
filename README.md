@@ -2,7 +2,7 @@
 
 An independent, free, student-built academic planning platform helping BYU-Idaho pre-med students understand course expectations, learn from peers, and build balanced semesters alongside academic advising.
 
-> **Branch notice:** This is the upgraded V5.0 development branch (`feat/v5-platform-upgrade`). Production (`main`) has not been modified.
+> **Release note:** V5.0 is deployed on `main`. The previous V4.1 production snapshot is preserved on branch `v4.1-backup` (alongside `v2-backup`).
 
 ## What’s Included
 - **Editorial Academic Homepage** — Clean focus on two primary tools (**Course Guide** and **Semester Planner**) and five core academic categories.
