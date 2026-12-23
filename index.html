@@ -17,34 +17,165 @@
   <div data-nav></div>
 
   <main id="main-content">
-    <section class="ridge">
-      <div class="container">
-        <span class="eyebrow">Student guide · BYU–Idaho</span>
-        <h1>Plan your pre-med<br>semester.</h1>
-        <p>See what each course covers and how much study time your schedule could take.</p>
-        <div class="start"><a class="btn btn-white" href="courses.html">Browse courses →</a>
-        <a class="btn btn-ghost-light" href="planner.html">Open semester planner</a></div>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-kicker">For BYU–Idaho pre-med students</div>
+        <h1>Plan a Smarter<br>Pre-Med Path</h1>
+        <p class="hero-lead">
+          Compare courses, check prerequisites, and see how much study time your semester could take.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-white btn-lg" href="courses.html">Browse Course Guide →</a>
+          <a class="btn btn-ghost-light btn-lg" href="planner.html">Open Semester Planner</a>
+        </div>
       </div>
     </section>
-    <section class="container explore">
-      <div class="find">
-        <h2>Explore by subject</h2>
-        <form action="courses.html" class="searchbar" role="search">
-          <input type="search" name="q" aria-label="Find a course" placeholder="Find a course, e.g. BIO 180" required>
-          <button aria-label="Search course guide" class="icon"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
-        </form>
+
+    <section class="fact-strip" aria-label="Platform highlights">
+      <div class="fact-strip-inner">
+        <div class="fact-item"><strong id="stat-course-count" class="tabular">40</strong><span>Pre-med courses</span></div>
+        <div class="fact-item"><strong>Free</strong><span>No account required</span></div>
+        <div class="fact-item"><strong>5 subjects</strong><span>From biology to sociology</span></div>
+        <div class="fact-item"><strong>Plan &amp; print</strong><span>Bring a plan to advising</span></div>
       </div>
-      <div id="subject-grid"></div>
-      <div class="next">
-        <article><span class="eyebrow">Course spotlight</span><h2>Inside BIO 180</h2>
-        <p>Explore all five units, see how exams count toward your grade, and learn how teaching sheets work.</p>
-        <a href="course.html?id=BIO%20180">Read the biology guide →</a></article>
-        <article><span class="eyebrow">Student voices</span><h2>Taken a class here?</h2>
-        <p>What helped you prepare? Try the review form and see what students could share. Reviews stay in this browser.</p>
-        <a href="courses.html?review=1">Choose a course to review →</a></article>
+    </section>
+
+    <section class="home-section" aria-labelledby="categories-heading">
+      <div class="section-intro">
+        <h2 id="categories-heading">Explore by Subject</h2>
+      </div>
+      <div class="subject-grid" id="subject-grid"></div>
+    </section>
+
+    <section class="home-section" aria-labelledby="tools-heading">
+      <div class="section-intro">
+        <h2 id="tools-heading">Course Guide &amp; Semester Planner</h2>
+      </div>
+
+      <div class="tools-grid">
+        <article class="tool-card reveal">
+          <div class="tool-card-head blue">
+            <span class="tool-kicker">Tool 1</span>
+            <h3>Course Guide</h3>
+            <p>Know what a class actually expects before you enroll.</p>
+          </div>
+          <div class="tool-card-body">
+            <ul class="tool-features">
+              <li>
+                <span class="tool-icon" aria-hidden="true">
+                  <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span>
+                </span>
+                <div>
+                  <strong>Beyond catalog descriptions</strong>
+                  <span>Check prerequisites and explore the full BIO 180 outline.</span>
+                </div>
+              </li>
+              <li>
+                <span class="tool-icon" aria-hidden="true">
+                  <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 2.8 5-2.8 5-2.8-5L12 7Z"/></svg></span>
+                </span>
+                <div>
+                  <strong>Student ratings</strong>
+                  <span>Compare student ratings of difficulty and weekly study time.</span>
+                </div>
+              </li>
+              <li>
+                <span class="tool-icon" aria-hidden="true">
+                  <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Zm16 0A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"/></svg></span>
+                </span>
+                <div>
+                  <strong>Moderated peer advice</strong>
+                  <span>Read what helped other students prepare for exams.</span>
+                </div>
+              </li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="courses.html">Explore Courses →</a>
+          </div>
+        </article>
+
+        <article class="tool-card reveal">
+          <div class="tool-card-head navy">
+            <span class="tool-kicker">Tool 2</span>
+            <h3>Semester Planner</h3>
+            <p>Spread demanding science courses across your degree thoughtfully.</p>
+          </div>
+          <div class="tool-card-body">
+            <ul class="tool-features">
+              <li>
+                <span class="tool-icon" aria-hidden="true">
+                  <span class="icon"><svg viewBox="0 0 24 24"><path d="M7 2v3m10-3v3M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg></span>
+                </span>
+                <div>
+                  <strong>Build realistic semesters</strong>
+                  <span>Include labs, religion, general education, and electives.</span>
+                </div>
+              </li>
+              <li>
+                <span class="tool-icon" aria-hidden="true">
+                  <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></span>
+                </span>
+                <div>
+                  <strong>Weekly workload</strong>
+                  <span>Move courses between semesters to balance study hours.</span>
+                </div>
+              </li>
+              <li>
+                <span class="tool-icon" aria-hidden="true">
+                  <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                </span>
+                <div>
+                  <strong>Alternate plans</strong>
+                  <span>Compare schedules and print a copy for advising.</span>
+                </div>
+              </li>
+            </ul>
+            <a class="btn btn-navy btn-block" href="planner.html">Open Semester Planner →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="mission-heading">
+      <div class="pillars-panel reveal">
+        <div class="pillars-head">
+          <div>
+            <span class="eyebrow">About the guide</span>
+            <h2 id="mission-heading">Where the information comes from</h2>
+          </div>
+          <a class="btn btn-soft btn-sm" href="trust.html">Read Data &amp; Ethics Standards</a>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-item">
+            <span class="pillar-num">01</span>
+            <h3>Student Experience</h3>
+            <p>Students can describe exams, weekly study time, and helpful resources. Reviews stay in this browser during testing.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">02</span>
+            <h3>Study Hours</h3>
+            <p>The planner uses estimates until approved reviews are available. Hours refer to study time outside class.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">03</span>
+            <h3>Academic Advising</h3>
+            <p>Confirm your prerequisites and graduation requirements with a BYU–Idaho advisor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="cta-band reveal">
+        <div>
+          <h2>What helped you in class?</h2>
+          <p>Share what you took together and how you prepared for exams.</p>
+        </div>
+        <a class="btn btn-white btn-lg" href="courses.html?review=1">Choose a Course to Review</a>
       </div>
     </section>
   </main>
+
   <div data-foot></div>
   <script type="module" src="js/pages/home.js"></script>
-</body></html>
+</body>
+</html>

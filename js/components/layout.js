@@ -71,8 +71,14 @@ export function initLayout(activePage = '') {
 
   const navHost = document.querySelector('[data-nav]');
   if (navHost) {
-
+    const isPrototype = CONFIG.backendMode === 'local-prototype';
     navHost.innerHTML = `
+      ${isPrototype ? `
+        <div class="site-notice" role="note">
+          Independent student project. Plans and reviews stay in this browser.
+          <a href="trust.html">Learn more</a>
+        </div>
+      ` : ''}
       <header class="topbar" id="site-header">
         <div class="topbar-inner">
           <a class="brand" href="index.html" aria-label="BYUI Pre-Med Course Guide home">
@@ -145,8 +151,8 @@ export function initLayout(activePage = '') {
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© 2026 BYUI Pre-Med Course Guide · Independent project</span>
-          <span>${CONFIG.backendMode === 'local-prototype' ? 'Prototype · Reviews and plans stay in this browser. ' : ''}Unaffiliated with BYU-Idaho.</span>
+          <span>© 2026 BYUI Pre-Med Course Guide · Prototype v5.0</span>
+          <span>Not an official BYU-Idaho website. Always confirm requirements with official advising and the current catalog.</span>
         </div>
       </footer>
     `;
