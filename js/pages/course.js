@@ -331,10 +331,10 @@ function renderPage(c, reviews) {
         <div class="course-hero-code">
           <span class="course-code">${esc(c.id)}</span>
           <span class="mcat-badge ${mcatClass}">${esc(c.mcat)} MCAT</span>
-          ${c.previousCode ? `<span class="badge badge-neutral">Formerly ${esc(c.previousCode)}</span>` : ''}
+          ${c.showFormerLabel && c.previousCode ? `<span class="badge badge-neutral">Formerly ${esc(c.previousCode)}</span>` : ''}
         </div>
         <h1>${esc(c.title)}</h1>
-        ${c.previousTitle ? `<p class="muted" style="font-size: var(--text-sm); margin: -6px 0 12px;">Formerly titled “${esc(c.previousTitle)}”</p>` : ''}
+        ${c.showFormerLabel && c.previousTitle ? `<p class="muted" style="font-size: var(--text-sm); margin: -6px 0 12px;">Formerly titled “${esc(c.previousTitle)}”</p>` : ''}
         <div class="course-meta-row">
           <span>${esc(subject?.name || c.subject)}</span>
           <span>·</span>
@@ -364,6 +364,29 @@ function renderPage(c, reviews) {
       <div class="detail-stack">
         ${renderProfileTabs(c)}
         ${renderPrepSection(c)}
+        <div class="panel detail-section" id="how-data-works">
+          <span class="eyebrow">How to Read This Page</span>
+          <h2 style="margin-top: 4px;">Two Separate Sources of Data</h2>
+          <p style="font-size: var(--text-sm);">
+            We keep subjective student feedback and objective university data strictly separate,
+            because a course with a high average grade can still require heavy weekly study time.
+          </p>
+          <div class="prep-grid" style="margin-top: 14px;">
+            <div class="prep-box">
+              <span class="badge badge-blue">Source 1 · Student Reviews</span>
+              <h3>Student-Reported Experience</h3>
+              <p>Moderated peer feedback on perceived difficulty, exam rigor, weekly study hours, study resources, and practical advice.</p>
+            </div>
+            <div class="prep-box">
+              <span class="badge badge-navy">Source 2 · School Data</span>
+              <h3>Historical Academic Outcomes</h3>
+              <p>Authorized, FERPA-compliant aggregate school records (grades, completion, withdrawal, and retake rates) shown only after advisor review and small-group suppression.</p>
+            </div>
+          </div>
+          <p style="font-size: var(--text-xs); color: var(--muted); margin-top: 12px;">
+            Use both perspectives alongside official academic advising. <a href="trust.html">Read our Data &amp; Ethics Standards →</a>
+          </p>
+        </div>
         ${renderStudentExperienceSection(c, reviews)}
         ${renderHistoricalSection(c)}
       </div>
@@ -373,7 +396,7 @@ function renderPage(c, reviews) {
           <span class="eyebrow">At a Glance</span>
           <div class="sidebar-kv">
             <div><span>Course code</span><strong>${esc(c.id)}</strong></div>
-            ${c.previousCode ? `<div><span>Former code</span><strong>${esc(c.previousCode)}</strong></div>` : ''}
+            ${c.showFormerLabel && c.previousCode ? `<div><span>Former code</span><strong>${esc(c.previousCode)}</strong></div>` : ''}
             <div><span>Category</span><strong>${esc(subject?.short || c.subject)}</strong></div>
             <div><span>Credits</span><strong class="tabular">${c.credits}</strong></div>
             <div><span>Format</span><strong>${esc(formatLabel)}</strong></div>

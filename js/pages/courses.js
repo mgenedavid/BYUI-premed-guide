@@ -1,7 +1,7 @@
 import { initLayout, esc } from '../components/layout.js';
 import { renderCourseCard } from '../components/course-card.js';
 import { COURSES, SUBJECTS } from '../data/courses.js';
-import { ReviewService, summarizeCourseReviews } from '../services/store.js';
+import { ReviewService } from '../services/store.js';
 
 initLayout('courses');
 
@@ -10,15 +10,11 @@ let state = {
   subject: SUBJECTS[params.get('subject')] ? params.get('subject') : 'all',
   q: params.get('q') || '',
   mcat: params.get('mcat') || 'all',
-  format: params.get('format') || 'all',
-  sort: params.get('sort') || 'code',
 };
 
 const searchInput = document.getElementById('search');
 const clearSearchBtn = document.getElementById('clear-search');
 const mcatSelect = document.getElementById('mcat');
-const formatSelect = document.getElementById('format');
-const sortSelect = document.getElementById('sort');
 const chipsHost = document.getElementById('subject-chips');
 const countEl = document.getElementById('results-count');
 const clearAllBtn = document.getElementById('clear-all');
@@ -31,8 +27,6 @@ function syncUrl() {
   if (state.subject !== 'all') next.set('subject', state.subject);
   if (state.q.trim()) next.set('q', state.q.trim());
   if (state.mcat !== 'all') next.set('mcat', state.mcat);
-  if (state.format !== 'all') next.set('format', state.format);
-  if (state.sort !== 'code') next.set('sort', state.sort);
   const qs = next.toString();
   history.replaceState(null, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
 }
@@ -41,9 +35,7 @@ function hasActiveFilters() {
   return (
     state.subject !== 'all' ||
     state.q.trim() !== '' ||
-    state.mcat !== 'all' ||
-    state.format !== 'all' ||
-    state.sort !== 'code'
+    state.mcat !== 'all'
   );
 }
 
@@ -76,7 +68,6 @@ function getFilteredCourses() {
   const filtered = COURSES.filter((c) => {
     if (state.subject !== 'all' && c.subject !== state.subject) return false;
     if (state.mcat !== 'all' && c.mcat !== state.mcat) return false;
-    if (state.format !== 'all' && c.format !== state.format) return false;
     if (query) {
       const haystack = [
         c.id,
@@ -94,22 +85,7 @@ function getFilteredCourses() {
     return true;
   });
 
-  filtered.sort((a, b) => {
-    switch (state.sort) {
-      case 'title':
-        return a.title.localeCompare(b.title);
-      case 'credits':
-        return b.credits - a.credits || a.id.localeCompare(b.id, undefined, { numeric: true });
-      case 'difficulty': {
-        const da = summarizeCourseReviews(reviewsByCourse[a.id] || []).difficulty ?? -1;
-        const db = summarizeCourseReviews(reviewsByCourse[b.id] || []).difficulty ?? -1;
-        return db - da || a.id.localeCompare(b.id, undefined, { numeric: true });
-      }
-      default:
-        return a.id.localeCompare(b.id, undefined, { numeric: true });
-    }
-  });
-
+  filtered.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
   return filtered;
 }
 
@@ -137,19 +113,15 @@ function render() {
 }
 
 function resetFilters() {
-  state = { subject: 'all', q: '', mcat: 'all', format: 'all', sort: 'code' };
+  state = { subject: 'all', q: '', mcat: 'all' };
   searchInput.value = '';
   mcatSelect.value = 'all';
-  formatSelect.value = 'all';
-  sortSelect.value = 'code';
   renderChips();
   render();
 }
 
 searchInput.value = state.q;
 mcatSelect.value = state.mcat;
-formatSelect.value = state.format;
-sortSelect.value = state.sort;
 
 searchInput.addEventListener('input', () => {
   state.q = searchInput.value;
@@ -165,16 +137,6 @@ clearSearchBtn.addEventListener('click', () => {
 
 mcatSelect.addEventListener('change', () => {
   state.mcat = mcatSelect.value;
-  render();
-});
-
-formatSelect.addEventListener('change', () => {
-  state.format = formatSelect.value;
-  render();
-});
-
-sortSelect.addEventListener('change', () => {
-  state.sort = sortSelect.value;
   render();
 });
 

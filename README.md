@@ -5,8 +5,8 @@ An independent, free, student-built academic planning platform helping BYU-Idaho
 > **Release note:** V5.0 is deployed on `main`. The previous V4.1 production snapshot is preserved on branch `v4.1-backup` (alongside `v2-backup`).
 
 ## What’s Included
-- **Editorial Academic Homepage** — Clean focus on two primary tools (**Course Guide** and **Semester Planner**) and six core academic categories.
-- **Course Guide (`courses.html` & `course.html`)** — 56 courses (2027-2028 BYU-Idaho Academic Catalog, excluding `MATH 119`) with official prerequisites, former course code redirects/search, live URL-synced filters (subject, MCAT relevance, lecture/lab), sorting, and the full **BIO 180** reference profile (5 units, grading breakdown, study resources, planning advice).
+- **Editorial Academic Homepage** — Clean focus on two primary tools (**Course Guide** and **Semester Planner**) and five core academic categories.
+- **Course Guide (`courses.html` & `course.html`)** — 53 courses (2027-2028 BYU-Idaho Academic Catalog, excluding `MATH 119` and `ENG`/`COMM`) with official prerequisites, two-source data explanation (student reviews vs. school data), live URL-synced filters (subject and MCAT level), and the full **BIO 180** reference profile (5 units, grading breakdown, study resources, planning advice).
 - **Dual-Track Transparency** — Strictly separates **Official Prerequisites** from optional **Recommended Academic Preparation**, and **Student-Reported Experience** from future **Historical Academic Outcomes** (no fabricated data).
 - **Upgraded Semester Planner (`planner.html`)** — Starts with one semester; add/rename/remove terms, drag courses from the wide multi-column library or between semesters, manage custom courses, save & compare **Plan A vs. Plan B**, import/export JSON, and print advisor-ready handouts.
 - **Academic Pathways (`roadmap.html`)** — Five illustrative starting schedules, each loadable directly into the Semester Planner.

@@ -1,5 +1,5 @@
 /**
- * BYUI Pre-Med Course Catalog (56 courses — 2027-2028 BYU-Idaho Academic Catalog)
+ * BYUI Pre-Med Course Catalog (53 courses — 2027-2028 BYU-Idaho Academic Catalog)
  *
  * Integrity note:
  * - Course codes, titles, credits, formats, and official prerequisites reflect the
@@ -14,12 +14,11 @@
  */
 
 export const SUBJECTS = Object.freeze({
-  BIO:  { key: 'BIO',  name: 'Biology',                  short: 'Biology',             desc: 'Cell biology, anatomy, physiology, microbiology & labs' },
-  CHEM: { key: 'CHEM', name: 'Chemistry',                short: 'Chemistry',           desc: 'General, organic & biochemistry with labs' },
-  PH:   { key: 'PH',   name: 'Physics',                  short: 'Physics',             desc: 'Mechanics, electricity, magnetism, optics & waves' },
-  MATH: { key: 'MATH', name: 'Math & Statistics',        short: 'Math & Stats',        desc: 'Algebra, calculus & introductory statistics' },
-  SOC:  { key: 'SOC',  name: 'Behavioral & Health',      short: 'Behavioral & Health', desc: 'Psychology, sociology, public health & healthcare context' },
-  ENG:  { key: 'ENG',  name: 'Writing & Communication',  short: 'Writing & Comm',      desc: 'Academic writing, research & interpersonal communication' },
+  BIO:  { key: 'BIO',  name: 'Biology',              short: 'Biology',             desc: 'Cell biology, anatomy, physiology, microbiology & labs' },
+  CHEM: { key: 'CHEM', name: 'Chemistry',            short: 'Chemistry',           desc: 'General, organic & biochemistry with labs' },
+  PH:   { key: 'PH',   name: 'Physics',              short: 'Physics',             desc: 'Mechanics, electricity, magnetism, optics & waves' },
+  MATH: { key: 'MATH', name: 'Math & Statistics',    short: 'Math & Stats',        desc: 'Algebra, calculus & introductory statistics' },
+  SOC:  { key: 'SOC',  name: 'Behavioral & Health',  short: 'Behavioral & Health', desc: 'Psychology, sociology, public health & healthcare context' },
 });
 
 /**
@@ -107,11 +106,6 @@ const RAW_COURSES = [
   ['OSH 370',   'Epidemiology',                             'SOC', 3, 'Low Connection', 5, 'lecture', 'PUBH 370'],
   ['PUBH 354',  'Health Disparities',                       'SOC', 2, 'Helpful',        3, 'lecture', 'HS 354'],
   ['PUBH 460',  'Drugs of Use and Abuse',                   'SOC', 3, 'Not Tested',     4, 'lecture', 'HS 460'],
-
-  // Writing & Communication (3)
-  ['ENG 150',  'Writing and Reasoning Foundations', 'ENG', 3, 'Helpful',    4, 'lecture'],
-  ['ENG 301',  'Advanced Writing and Research',     'ENG', 3, 'Helpful',    5, 'lecture'],
-  ['COMM 150', 'Interpersonal Communication',       'ENG', 3, 'Not Tested', 3, 'lecture'],
 ];
 
 /**
@@ -175,10 +169,6 @@ const OFFICIAL_PREREQS = Object.freeze({
   'OSH 370':   'Prerequisite: STAT 220, STAT 225, or legacy MATH 221A/B/C/D (formerly PUBH 370)',
   'PUBH 354':  'None (formerly HS 354)',
   'PUBH 460':  'None (formerly HS 460)',
-
-  'ENG 150':  'Prerequisite: ACT English >= 17, SAT English >= 400 (SATR Writing >= 23 / Reading+Writing >= 390), TOEFL >= 80 (2026+ >= 4.0), IELTS >= 6.5, ENG 106 (C+), ENG 106L/ENG 109 (B+), Write Class placement (ENG 150+), or Basic Writing exam >= 80',
-  'ENG 301':  'Prerequisite: ENG 150. Registration requirement: 22+ earned credits',
-  'COMM 150': 'None',
 });
 
 /**
@@ -294,6 +284,7 @@ export const COURSES = RAW_COURSES.map(([id, title, subject, credits, mcat, illu
     format, // 'lecture' | 'lab' | 'combined'
     previousCode,
     previousTitle,
+    showFormerLabel: id === 'BIO 275' || id === 'BIO 340',
     isScience: ['BIO', 'CHEM', 'PH'].includes(subject),
     illustrativeWorkload, // Placeholder only — clearly labeled in UI
     offered: profile?.offered || 'Verify current catalog',

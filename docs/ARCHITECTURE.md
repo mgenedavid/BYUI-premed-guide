@@ -19,7 +19,7 @@ BYUI-premed-guide/
 ├── js/
 │   ├── config.js         Single switch for backend mode & privacy thresholds
 │   ├── data/
-│   │   ├── courses.js           56-course catalog (2027-2028) + full BIO 180 profile
+│   │   ├── courses.js           53-course catalog (2027-2028) + full BIO 180 profile
 │   │   ├── pathways.js          5 illustrative pathway templates
 │   │   └── analytics-schema.js  Strict schema & n>=10 suppression guards
 │   ├── services/
