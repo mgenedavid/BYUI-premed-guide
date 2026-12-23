@@ -68,7 +68,7 @@ function resolveItem(item) {
       label: item.name,
       sublabel: 'Custom course',
       credits: Number(item.credits) || 0,
-      workload: Number(item.workload) || 3,
+      workload: Number(item.workload ?? 3),
       workloadSource: 'Custom estimate',
       isScience: false,
       isLab: false,
@@ -95,7 +95,7 @@ function resolveItem(item) {
     label: c.id,
     sublabel: c.title,
     credits: c.credits,
-    workload: hasReviewedHours ? Math.round(revStats.workload) : c.illustrativeWorkload,
+    workload: hasReviewedHours ? Number(revStats.workload.toFixed(1)) : c.illustrativeWorkload,
     workloadSource: hasReviewedHours ? `Avg of ${revStats.count} review${revStats.count === 1 ? '' : 's'}` : 'Illustrative est.',
     isScience: c.isScience,
     isLab: c.format === 'lab',
@@ -165,12 +165,14 @@ function renderTerms() {
     .map((term, tIdx) => {
       const resolved = term.items.map((item) => ({ item, d: resolveItem(item) }));
       const credits = resolved.reduce((s, r) => s + r.d.credits, 0);
-      const hours = resolved.reduce((s, r) => s + r.d.workload, 0);
+      const hours = Number(resolved.reduce((s, r) => s + r.d.workload, 0).toFixed(1));
       const sciCount = resolved.filter((r) => r.d.isScience && !r.d.isLab).length;
       const labCount = resolved.filter((r) => r.d.isLab).length;
-      const loadPct = Math.min(100, Math.round((hours / 28) * 100));
-      const loadClass = hours >= 22 ? 'heavy' : hours >= 15 ? 'moderate' : '';
-      const loadLabel = hours === 0 ? 'No courses yet' : hours >= 22 ? 'High est. load' : hours >= 15 ? 'Moderate est. load' : 'Lighter est. load';
+      const budget = Number(localStorage.getItem(budgetKey)) || 0;
+      const loadPct = budget ? Math.min(100, Math.round(hours / budget * 100)) : 0;
+      const loadClass = hours > budget ? 'heavy' : '';
+      const loadLabel = !budget ? '' : hours === budget ? ' · At your limit'
+        : ` · ${Number(Math.abs(budget - hours).toFixed(1))}h ${hours > budget ? 'over budget' : 'left'}`;
 
       // Helpful non-official planning hints
       const alerts = [];
@@ -185,10 +187,10 @@ function renderTerms() {
       // Lab pairing hint
       for (const cid of termCourseIds) {
         const pair = LECTURE_LAB_PAIRS[cid];
-        if (pair && !cid.endsWith('L') && !globalCounts[pair]) {
+        if (pair && !cid.endsWith('L') && !termCourseIds.includes(pair)) {
           alerts.push({
             type: 'info',
-            text: `Tip: Consider whether ${pair} should be paired with ${cid} (verify with your major requirements).`,
+            text: `Check whether your major requires ${pair} alongside ${cid}.`,
           });
           break;
         }
@@ -224,10 +226,10 @@ function renderTerms() {
 
           <div class="semester-stats">
             <div class="semester-stats-row tabular">
-              <span><strong>~${hours} hrs/wk</strong> outside class · ${loadLabel}</span>
+              <span><strong>~${hours} hrs/wk</strong> outside class${loadLabel}</span>
               <span>${sciCount} science lecture${sciCount === 1 ? '' : 's'}${labCount ? ` · ${labCount} lab${labCount === 1 ? '' : 's'}` : ''}</span>
             </div>
-            <div class="load-bar" aria-hidden="true">
+            <div class="load-bar" ${budget ? '' : 'hidden'} aria-hidden="true">
               <i class="${loadClass}" style="width: ${loadPct}%"></i>
             </div>
           </div>
@@ -401,24 +403,39 @@ function renderTerms() {
   });
 }
 
+const studyBudget = document.getElementById('study-budget');
+const budgetKey = 'byui.studyHours';
+studyBudget.value = localStorage.getItem(budgetKey) || '';
+studyBudget.addEventListener('input', () => {
+  if (!studyBudget.validity.valid) return;
+  localStorage.setItem(budgetKey, studyBudget.value);
+  renderTerms();
+});
+studyBudget.addEventListener('change', () => {
+  if (!studyBudget.validity.valid) studyBudget.value = localStorage.getItem(budgetKey) || '';
+});
+const menu = document.querySelector('.manage-plan');
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target) || e.target.closest('button')) menu.open = false;
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
+targetTermSelect.addEventListener('change', renderLibrary);
+
 function renderInsights() {
-  const plan = getActivePlan();
-  const sum = computePlanSummary(plan);
-  insightsHost.innerHTML = `
-    <div class="panel-header" style="margin-bottom: 4px;">
-      <h3>Plan Summary &amp; Combination Insights</h3>
-      <span class="badge badge-amber">Historical module planned</span>
-    </div>
-    <p>
-      Hours shown use approved student reviews when available, or clearly marked illustrative defaults otherwise.
-      Historical GPA/withdrawal combination insights will appear here once university-approved data is authorized.
-    </p>
-    <div class="insights-metrics tabular">
-      <div class="insights-metric"><strong>${sum.totalCredits}</strong><span>Total credits</span></div>
-      <div class="insights-metric"><strong>${sum.scienceCount}</strong><span>Science courses</span></div>
-      <div class="insights-metric"><strong>~${sum.peakHours}h</strong><span>Peak term hrs/wk</span></div>
-    </div>
-  `;
+  const terms = getActivePlan().terms.filter(t => t.items.length).map(t => ({
+    label: t.label, hours: t.items.reduce((n, item) => n + resolveItem(item).workload, 0)
+  })).sort((a, b) => a.hours - b.hours);
+  insightsHost.hidden = terms.length < 2;
+  if (insightsHost.hidden) return;
+  const first = terms[0], last = terms[terms.length - 1];
+  insightsHost.innerHTML = '<h3>Study time across semesters</h3><p>' +
+    (last.hours === first.hours ? 'Your planned semesters have the same estimated weekly study time.'
+      : `${esc(last.label)} needs about ${Number((last.hours - first.hours).toFixed(1))} more study hours per week than ${esc(first.label)}.`) + '</p>';
 }
 
 function renderLibrary() {
@@ -438,6 +455,7 @@ function renderLibrary() {
   libCats.querySelectorAll('button').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeCategory = btn.dataset.cat;
+      libGrid.scrollTop = 0;
       searchQuery = '';
       libSearch.value = '';
       renderLibrary();
@@ -445,11 +463,11 @@ function renderLibrary() {
   });
 
   const plan = getActivePlan();
-  const plannedCounts = getAllPlannedCourseIds(plan);
+  const target = plan.terms.find(t => t.id === targetTermSelect.value);
 
   const list = COURSES.filter((c) => {
     if (!q) return c.subject === activeCategory;
-    return `${c.id} ${c.title} ${SUBJECTS[c.subject]?.name || ''}`.toLowerCase().includes(q);
+    return `${c.id} ${c.title} ${SUBJECTS[c.subject]?.name || ''}`.toLowerCase().replace(/\s/g, '').includes(q.replace(/\s/g, ''));
   });
 
   libCount.textContent = q
@@ -460,19 +478,18 @@ function renderLibrary() {
     ? list
         .map((c) => {
           const rev = summarizeCourseReviews(reviewsByCourse[c.id] || []);
-          const hrs = rev.workload !== null ? Math.round(rev.workload) : c.illustrativeWorkload;
-          const hrsLabel = rev.workload !== null ? `~${hrs}h rev.` : `~${hrs}h est.`;
-          const alreadyAdded = Boolean(plannedCounts[c.id]);
+          const hrs = rev.workload !== null ? Number(rev.workload.toFixed(1)) : c.illustrativeWorkload;
+          const hrsLabel = rev.workload !== null ? `~${hrs}h avg.` : `~${hrs}h est.`;
+          const alreadyAdded = target?.items.some(item => item.type === 'course' && item.id === c.id);
           return `
             <div class="lib-card ${alreadyAdded ? 'in-plan' : ''}" draggable="true" data-course-id="${esc(c.id)}">
               <div class="lib-card-top">
                 <span class="course-code">${esc(c.id)}</span>
-                <button type="button" class="lib-add-btn" data-add-id="${esc(c.id)}" aria-label="Add ${esc(c.id)} to selected semester" title="Add to selected semester">+</button>
+                <button type="button" class="lib-add-btn" data-add-id="${esc(c.id)}" aria-label="${alreadyAdded ? 'Already added' : 'Add to semester'} · ${esc(c.id)}" ${alreadyAdded ? 'disabled title="Already added">✓' : 'title="Add to selected semester">+'}</button>
               </div>
               <div class="lib-card-title">${esc(c.title)}</div>
               <div class="lib-card-meta tabular">
                 <span>${c.credits} CR · ${hrsLabel}</span>
-                ${alreadyAdded ? '<span class="badge badge-green" style="padding: 1px 6px; font-size: 0.65rem;">Added</span>' : ''}
               </div>
             </div>
           `;
@@ -553,6 +570,7 @@ document.getElementById('btn-add-semester').addEventListener('click', () => {
   plan.terms.push(newTerm);
   saveActivePlan(`Added ${newTerm.label}`);
   targetTermSelect.value = newTerm.id;
+  renderLibrary();
 });
 
 document.getElementById('btn-add-other').addEventListener('click', () => {

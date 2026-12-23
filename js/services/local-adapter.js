@@ -155,7 +155,7 @@ function migrateLegacyPlanObject(raw, name) {
               type: 'other',
               name: String(item.name || 'Custom Course'),
               credits: Number(item.credits) || 0,
-              workload: Number(item.workload) || 3,
+              workload: Number(item.workload ?? 3),
             }
           : {
               uid: makeId('item'),

@@ -17,170 +17,34 @@
   <div data-nav></div>
 
   <main id="main-content">
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="hero-kicker">Independent Resource for BYU-Idaho Pre-Med Students</div>
-        <h1>Plan a Smarter<br>Pre-Med Path</h1>
-        <p class="hero-lead">
-          Understand how demanding science courses actually feel, learn from fellow students,
-          and build balanced semesters before registration — alongside academic advising.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-white btn-lg" href="courses.html">Browse Course Guide →</a>
-          <a class="btn btn-ghost-light btn-lg" href="planner.html">Open Semester Planner</a>
-        </div>
+    <section class="ridge">
+      <div class="container">
+        <span class="eyebrow">Student guide · BYU–Idaho</span>
+        <h1>Plan your pre-med<br>semester.</h1>
+        <p>See what each course covers and how much study time your schedule could take.</p>
+        <div class="start"><a class="btn btn-white" href="courses.html">Browse courses →</a>
+        <a class="btn btn-ghost-light" href="planner.html">Open semester planner</a></div>
       </div>
     </section>
-
-    <section class="fact-strip" aria-label="Platform highlights">
-      <div class="fact-strip-inner">
-        <div class="fact-item"><strong id="stat-course-count" class="tabular">40</strong><span>Pre-med courses indexed</span></div>
-        <div class="fact-item"><strong>No Account</strong><span>Free &amp; open to browse</span></div>
-        <div class="fact-item"><strong>Advisor-Aligned</strong><span>Built to support advising</span></div>
-        <div class="fact-item"><strong>Evidence-Ready</strong><span>Zero fabricated outcomes</span></div>
+    <section class="container explore">
+      <div class="find">
+        <h2>Explore by subject</h2>
+        <form action="courses.html" class="searchbar" role="search">
+          <input type="search" name="q" aria-label="Find a course" placeholder="Find a course, e.g. BIO 180" required>
+          <button aria-label="Search course guide" class="icon"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+        </form>
       </div>
-    </section>
-
-    <section class="home-section" aria-labelledby="categories-heading">
-      <div class="section-intro">
-        <span class="eyebrow">Explore by Subject</span>
-        <h2 id="categories-heading">Five Core Academic Categories</h2>
-        <p>Jump straight into the subjects that shape your pre-med science foundation.</p>
-      </div>
-      <div class="subject-grid" id="subject-grid"></div>
-    </section>
-
-    <section class="home-section" aria-labelledby="tools-heading">
-      <div class="section-intro">
-        <span class="eyebrow">Core Tools</span>
-        <h2 id="tools-heading">Two Tools. One Clearer Path.</h2>
-        <p>Focused strictly on course selection, workload awareness, and balanced semester planning.</p>
-      </div>
-
-      <div class="tools-grid">
-        <article class="tool-card reveal">
-          <div class="tool-card-head blue">
-            <span class="tool-kicker">Tool 1</span>
-            <h3>Course Guide</h3>
-            <p>Know what a class actually expects before you enroll.</p>
-          </div>
-          <div class="tool-card-body">
-            <ul class="tool-features">
-              <li>
-                <span class="tool-icon" aria-hidden="true">
-                  <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span>
-                </span>
-                <div>
-                  <strong>Beyond catalog descriptions</strong>
-                  <span>See unit outlines, exam weightings, study resources, and practical preparation notes.</span>
-                </div>
-              </li>
-              <li>
-                <span class="tool-icon" aria-hidden="true">
-                  <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 2.8 5-2.8 5-2.8-5L12 7Z"/></svg></span>
-                </span>
-                <div>
-                  <strong>Student experiences &amp; future data</strong>
-                  <span>Perceived difficulty and weekly hours kept clearly separate from future historical outcomes.</span>
-                </div>
-              </li>
-              <li>
-                <span class="tool-icon" aria-hidden="true">
-                  <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Zm16 0A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"/></svg></span>
-                </span>
-                <div>
-                  <strong>Moderated peer advice</strong>
-                  <span>Actionable study advice focused on the course — not personal professor reviews.</span>
-                </div>
-              </li>
-            </ul>
-            <a class="btn btn-primary btn-block" href="courses.html">Explore Courses →</a>
-          </div>
-        </article>
-
-        <article class="tool-card reveal">
-          <div class="tool-card-head navy">
-            <span class="tool-kicker">Tool 2</span>
-            <h3>Semester Planner</h3>
-            <p>Spread demanding science courses across your degree thoughtfully.</p>
-          </div>
-          <div class="tool-card-body">
-            <ul class="tool-features">
-              <li>
-                <span class="tool-icon" aria-hidden="true">
-                  <span class="icon"><svg viewBox="0 0 24 24"><path d="M7 2v3m10-3v3M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg></span>
-                </span>
-                <div>
-                  <strong>Build realistic semesters</strong>
-                  <span>Combine pre-med courses with religion, GE, major classes, and electives in one workspace.</span>
-                </div>
-              </li>
-              <li>
-                <span class="tool-icon" aria-hidden="true">
-                  <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></span>
-                </span>
-                <div>
-                  <strong>Fast multi-column picker</strong>
-                  <span>Filter by subject, search all courses at once, drag between terms, or click + to add.</span>
-                </div>
-              </li>
-              <li>
-                <span class="tool-icon" aria-hidden="true">
-                  <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-                </span>
-                <div>
-                  <strong>Compare Plan A vs. Plan B</strong>
-                  <span>Save alternate schedules, print a clean advising handout, or export JSON anytime.</span>
-                </div>
-              </li>
-            </ul>
-            <a class="btn btn-navy btn-block" href="planner.html">Open Semester Planner →</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="home-section" aria-labelledby="mission-heading">
-      <div class="pillars-panel reveal">
-        <div class="pillars-head">
-          <div>
-            <span class="eyebrow">How We Build Decisions</span>
-            <h2 id="mission-heading">Three Complementary Perspectives</h2>
-          </div>
-          <a class="btn btn-soft btn-sm" href="trust.html">Read Data &amp; Ethics Standards</a>
-        </div>
-        <div class="pillars-grid">
-          <div class="pillar-item">
-            <span class="pillar-num">01</span>
-            <h3>Student Experience</h3>
-            <p>Moderated peer feedback capturing weekly study time, exam intensity, and practical resources that course catalogs leave out.</p>
-          </div>
-          <div class="pillar-item">
-            <span class="pillar-num">02</span>
-            <h3>Historical Academic Evidence</h3>
-            <p>Architecture ready for authorized, FERPA-compliant aggregate outcomes — published only after advisor review and small-group suppression.</p>
-          </div>
-          <div class="pillar-item">
-            <span class="pillar-num">03</span>
-            <h3>Academic Advising</h3>
-            <p>Designed to make conversations with BYU-Idaho advisors more productive, never to replace official advising or personal judgment.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="home-section">
-      <div class="cta-band reveal">
-        <div>
-          <h2>Your Experience Can Save Someone’s Semester</h2>
-          <p>Already completed a core pre-med class? Share realistic weekly hours, concurrent science classes, and what helped you prepare.</p>
-        </div>
-        <a class="btn btn-white btn-lg" href="courses.html">Choose a Course to Review</a>
+      <div id="subject-grid"></div>
+      <div class="next">
+        <article><span class="eyebrow">Course spotlight</span><h2>Inside BIO 180</h2>
+        <p>Explore all five units, see how exams count toward your grade, and learn how teaching sheets work.</p>
+        <a href="course.html?id=BIO%20180">Read the biology guide →</a></article>
+        <article><span class="eyebrow">Student voices</span><h2>Taken a class here?</h2>
+        <p>What helped you prepare? Try the review form and see what students could share. Reviews stay in this browser.</p>
+        <a href="courses.html?review=1">Choose a course to review →</a></article>
       </div>
     </section>
   </main>
-
   <div data-foot></div>
   <script type="module" src="js/pages/home.js"></script>
-</body>
-</html>
+</body></html>

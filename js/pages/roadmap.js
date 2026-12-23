@@ -23,6 +23,7 @@ function renderTabs() {
       activeId = btn.dataset.id;
       renderTabs();
       renderView();
+      tabsHost.querySelector('[aria-selected="true"]').focus();
     });
   });
 }
@@ -84,6 +85,7 @@ function renderView() {
   `;
 
   document.getElementById('load-pathway-btn').addEventListener('click', () => {
+    document.getElementById('load-pathway-btn').disabled = true;
     const terms = p.terms.map((t) => ({
       label: t.label,
       items: [

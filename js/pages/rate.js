@@ -17,7 +17,7 @@ const ratingSpecs = [
   { name: 'overall', label: 'Overall course value', hint: '1 = low · 5 = very valuable' },
   { name: 'difficulty', label: 'Overall course difficulty', hint: '1 = manageable · 5 = very demanding' },
   { name: 'exam', label: 'Exam difficulty', hint: '1 = straightforward · 5 = very challenging' },
-  { name: 'resources', label: 'Study resources usefulness', hint: '1 = limited · 5 = excellent' },
+  { name: 'resources', label: 'Resource availability', hint: '1 = limited · 5 = excellent' },
 ];
 
 ratingFields.innerHTML = ratingSpecs
@@ -51,7 +51,7 @@ const concurrentSummary = document.getElementById('concurrent-summary');
 function renderConcurrentChips() {
   const q = concurrentSearch.value.trim().toLowerCase();
   const visible = scienceCourses.filter((c) =>
-    !q ? true : `${c.id} ${c.title}`.toLowerCase().includes(q)
+    !q ? true : `${c.id} ${c.title}`.toLowerCase().replace(/\s/g,'').includes(q.replace(/\s/g,''))
   );
   concurrentChips.innerHTML = visible
     .map(

@@ -650,3 +650,75 @@
     border-color: #999;
   }
 }
+
+.manage-plan { position: relative; }
+.manage-plan summary { cursor: pointer; list-style: none; }
+.manage-plan summary::-webkit-details-marker { display: none; }
+.manage-plan > div {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 8;
+  width: 170px;
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: 0 12px 32px #092a4926;
+}
+.study-budget {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  font-size: .92rem;
+  font-weight: 600;
+}
+.study-budget input {
+  margin-left: auto;
+  width: 102px;
+  padding: 8px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  font: inherit;
+}
+.lib-add-btn:disabled { background: #dbf5ea; color: #126848; cursor: default; }
+@media (max-width: 560px) {
+  .manage-plan { margin-left: auto; }
+  .toolbar-group { width: 100%; }
+  .save-status { flex-basis: 100%; }
+}
+@media print { .study-budget { display: none; } }
+
+.planner-jumps { display: none; }
+.study-budget { margin-bottom: 0; }
+.semester-stats-row, .planned-meta, .lib-card-meta { font-size: .875rem; }
+.lib-add-btn { width: 34px; height: 34px; }
+@media screen and (max-width: 960px) {
+  .planner-jumps {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow-xs);
+  }
+  .planner-jumps a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    font-size: .92rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: #eff6ff;
+    border-radius: 8px;
+  }
+  #my-plan, #library { scroll-margin-top: 72px; }
+  .lib-add-btn { width: 40px; height: 40px; }
+}

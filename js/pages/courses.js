@@ -14,6 +14,11 @@ let state = {
   sort: params.get('sort') || 'code',
 };
 
+const reviewing = params.get('review') === '1';
+if (reviewing) {
+  document.querySelector('h1').textContent = 'Choose a course to review';
+  document.querySelector('.page-header p').innerHTML = 'Select a class you’ve taken. <a href="courses.html">Return to browsing</a>';
+}
 const searchInput = document.getElementById('search');
 const clearSearchBtn = document.getElementById('clear-search');
 const mcatSelect = document.getElementById('mcat');
@@ -28,6 +33,7 @@ let reviewsByCourse = {};
 
 function syncUrl() {
   const next = new URLSearchParams();
+  if (reviewing) next.set('review','1');
   if (state.subject !== 'all') next.set('subject', state.subject);
   if (state.q.trim()) next.set('q', state.q.trim());
   if (state.mcat !== 'all') next.set('mcat', state.mcat);
@@ -87,7 +93,7 @@ function getFilteredCourses() {
       ]
         .join(' ')
         .toLowerCase();
-      if (!haystack.includes(query)) return false;
+      if (!haystack.replace(/\s/g,'').includes(query.replace(/\s/g,''))) return false;
     }
     return true;
   });
@@ -131,7 +137,7 @@ function render() {
     return;
   }
 
-  grid.innerHTML = matches.map((c) => renderCourseCard(c, reviewsByCourse[c.id] || [])).join('');
+  grid.innerHTML = matches.map((c) => renderCourseCard(c, reviewsByCourse[c.id] || [], reviewing)).join('');
 }
 
 function resetFilters() {

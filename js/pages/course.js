@@ -1,3 +1,4 @@
+import { CONFIG } from '../config.js';
 import { initLayout, esc, icon, toast } from '../components/layout.js';
 import { getCourse, getMcatClass, getRelatedCourses, SUBJECTS } from '../data/courses.js';
 import { getHistoricalCourseProfile, getRecommendedPrep } from '../data/analytics-schema.js';
@@ -29,45 +30,24 @@ if (!course) {
 
 function renderProfileTabs(c) {
   const p = c.profile;
-  if (!p) {
-    return `
-      <div class="panel detail-section">
-        <h2>Course Overview</h2>
-        <p>
-          Detailed unit-by-unit expectations, grading structure, and curated study resources for
-          <strong>${esc(c.id)}</strong> are still being compiled by students and advisors.
-          See <a href="course.html?id=BIO%20180">BIO 180</a> for our reference course profile format.
-        </p>
-        <div class="callout info" style="margin-top: 18px;">
-          ${icon('info')}
-          <div>
-            <strong>Have you taken ${esc(c.id)}?</strong> Sharing practical advice and study strategies
-            helps build this guide for future BYU-Idaho pre-med students.
-            <a href="rate.html?id=${encodeURIComponent(c.id)}">Submit a review →</a>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
+  if (!p) return '';
   return `
     <div class="panel detail-section">
-      <div class="panel-header" style="margin-bottom: 6px;">
-        <h2>Course Overview</h2>
-        <span class="badge badge-blue">Reference Profile Template</span>
-      </div>
-      <p>${esc(p.overview)}</p>
-
       <div class="detail-tabs" role="tablist" aria-label="Course details">
-        <button type="button" class="detail-tab" role="tab" id="tab-outline" aria-controls="pane-outline" aria-selected="true" data-pane="outline">Units &amp; Outline</button>
+        <button type="button" class="detail-tab" role="tab" id="tab-overview" aria-controls="pane-overview" aria-selected="true" data-pane="overview">Overview</button>
+        <button type="button" class="detail-tab" role="tab" id="tab-outline" aria-controls="pane-outline" aria-selected="false" data-pane="outline">Units &amp; Outline</button>
         <button type="button" class="detail-tab" role="tab" id="tab-grading" aria-controls="pane-grading" aria-selected="false" data-pane="grading">Exams &amp; Grading</button>
         <button type="button" class="detail-tab" role="tab" id="tab-resources" aria-controls="pane-resources" aria-selected="false" data-pane="resources">Study Resources</button>
         <button type="button" class="detail-tab" role="tab" id="tab-planning" aria-controls="pane-planning" aria-selected="false" data-pane="planning">Planning Advice</button>
       </div>
 
-      <div id="pane-outline" role="tabpanel" aria-labelledby="tab-outline">
+      <div id="pane-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <p>${esc(p.overview)}</p>
+        ${renderPrepSection(c)}
+      </div>
+      <div hidden id="pane-outline" role="tabpanel" aria-labelledby="tab-outline">
         <p style="margin-bottom: 14px; font-size: var(--text-sm); color: var(--muted);">
-          Five instructional units from the supplied course outline:
+          Five units, each followed by an exam.
         </p>
         <div class="unit-list">
           ${p.units
@@ -142,33 +122,19 @@ function renderProfileTabs(c) {
 }
 
 function renderPrepSection(c) {
-  const recommended = getRecommendedPrep(c.id);
-  return `
-    <div class="panel detail-section">
-      <h2>Prerequisites &amp; Preparation</h2>
-      <p style="font-size: var(--text-sm); margin-bottom: 16px;">
-        We intentionally separate official university registration rules from optional preparation recommendations.
-      </p>
-      <div class="prep-grid">
-        <div class="prep-box">
-          <span class="badge badge-navy">Official Requirement</span>
-          <h3>Official Prerequisites</h3>
-          <p>${esc(c.officialPrereqs)}</p>
-        </div>
-        <div class="prep-box">
-          <span class="badge badge-blue">Optional · Advisor Reviewed</span>
-          <h3>Recommended Academic Preparation</h3>
-          ${recommended
-            ? `<p>${esc(recommended.summary)}</p>`
-            : `<p class="muted">Not yet published. Once authorized historical sequencing data is analyzed and reviewed by advisors, optional preparation notes will appear here separately from official prerequisites.</p>`}
-        </div>
-      </div>
-    </div>
-  `;
+  const prep = getRecommendedPrep(c.id);
+  return `<p><strong>Prerequisites</strong> · ${esc(c.officialPrereqs)}</p>
+    ${prep ? `<p><strong>Optional preparation</strong> · ${esc(prep.summary)}</p>` : ''}`;
 }
 
 function renderStudentExperienceSection(c, reviews) {
   const stats = summarizeCourseReviews(reviews);
+  if (!stats.count) return `
+    <section class="panel detail-section" id="student-experience">
+      <h2>Student ratings</h2>
+      <p>No approved reviews in this browser yet. Taken ${esc(c.id)}? Share how you studied and what the exams were like.</p>
+      <a href="rate.html?id=${encodeURIComponent(c.id)}">Write the first review →</a>
+    </section>`;
   const bar = (label, value) => `
     <div class="breakdown-row">
       <div class="breakdown-label">
@@ -183,22 +149,20 @@ function renderStudentExperienceSection(c, reviews) {
     <div class="panel detail-section" id="student-experience">
       <div class="panel-header">
         <div>
-          <span class="eyebrow">Perspective 1 · Subjective</span>
-          <h2 style="margin-top: 4px;">Student-Reported Experience</h2>
+
+          <h2 style="margin-top: 4px;">Student ratings</h2>
         </div>
         <span class="badge badge-neutral tabular">
           ${stats.count ? `${stats.count} approved review${stats.count === 1 ? '' : 's'}` : '0 reviews'}
         </span>
       </div>
       <p style="font-size: var(--text-sm);">
-        Reflects perceived difficulty, study time, exam rigor, and resource usefulness from students who completed the course.
-        Separate from historical grade outcomes below.
-      </p>
+        Student reports${CONFIG.backendMode === 'local-prototype' ? ' from this browser' : ''}.      </p>
 
       ${stats.lowSample ? `
         <div class="callout amber" style="margin-top: 14px;">
           ${icon('alert')}
-          <div><strong>Small sample (n = ${stats.count}).</strong> Treat averages cautiously until more approved student reviews are collected.</div>
+          <div><strong>Small sample.</strong> Your experience may vary.</div>
         </div>
       ` : ''}
 
@@ -221,41 +185,27 @@ function renderStudentExperienceSection(c, reviews) {
         </div>
       </div>
 
-      ${stats.count ? `
-        <div class="breakdown-grid">
-          <div class="prep-box">
-            <span class="eyebrow">Rating Breakdown</span>
-            <div style="margin-top: 12px;">
-              ${stats.overall !== null ? bar('Overall Value', stats.overall) : ''}
-              ${stats.difficulty !== null ? bar('Course Difficulty', stats.difficulty) : ''}
-              ${stats.exam !== null ? bar('Exam Difficulty', stats.exam) : ''}
-              ${stats.resources !== null ? bar('Resource Availability', stats.resources) : ''}
-            </div>
-          </div>
-          <div class="prep-box">
-            <span class="eyebrow">Community Context</span>
-            <h3 style="margin-top: 10px;">${stats.recommendPct}% would recommend</h3>
-            <p>Based on ${stats.count} approved student review${stats.count === 1 ? '' : 's'}. Perceived workload varies with prior preparation, term length, and concurrent classes.</p>
-          </div>
-        </div>
-      ` : ''}
+      <div class="breakdown-grid">
+        ${stats.exam !== null ? bar('Exam difficulty', stats.exam) : ''}
+        ${stats.resources !== null ? bar('Resource availability', stats.resources) : ''}
+      </div>
+    </div>
+  `;
+}
 
-      <div style="margin-top: 22px;">
-        <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Written Student Advice</h3>
-        ${reviews.length
-          ? reviews
-              .map(
-                (r) => `
+function renderAdvice(reviews) {
+  if (!reviews.length) return '';
+  return `
+    <section class="panel detail-section">
+      <h2>Student advice</h2>
+      ${reviews.map(r => `
                   <article class="review-item">
                     <div class="review-head">
                       <div class="review-tags">
                         <span class="badge ${r.recommend ? 'badge-green' : 'badge-neutral'}">${r.recommend ? 'Recommends' : 'Does not recommend'}</span>
-                        <span class="badge badge-neutral tabular">Difficulty ${r.difficulty}/5</span>
-                        <span class="badge badge-neutral tabular">Exams ${r.exam}/5</span>
-                        <span class="badge badge-neutral tabular">~${r.workload} hrs/wk</span>
-                        ${r.resources ? `<span class="badge badge-neutral tabular">Resources ${r.resources}/5</span>` : ''}
+                        <span class="badge badge-neutral tabular">Difficulty ${esc(r.difficulty)}/5</span>
+                        ${r.workload != null ? `<span class="badge badge-neutral tabular">${esc(r.workload)} hrs/wk</span>` : ''}
                       </div>
-                      ${r.term ? `<span class="muted" style="font-size: var(--text-xs);">${esc(r.term)}</span>` : ''}
                     </div>
                     <div class="review-advice">${esc(r.advice)}</div>
                     ${Array.isArray(r.concurrentCourses) && r.concurrentCourses.length
@@ -264,47 +214,15 @@ function renderStudentExperienceSection(c, reviews) {
                   </article>
                 `
               )
-              .join('')
-          : `
-              <div class="callout info" style="margin-top: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
-                <span>No approved student reviews for ${esc(c.id)} yet. Be the first to help future students prepare.</span>
-                <a class="btn btn-primary btn-sm" href="rate.html?id=${encodeURIComponent(c.id)}">Write a Review</a>
-              </div>
-            `}
-      </div>
-    </div>
+              .join('')}
+    </section>
   `;
 }
 
 function renderHistoricalSection(c) {
   const hist = getHistoricalCourseProfile(c.id);
-  if (!hist) {
-    return `
-      <div class="panel detail-section" id="historical-outcomes">
-        <div class="panel-header">
-          <div>
-            <span class="eyebrow">Perspective 2 · Objective (Planned)</span>
-            <h2 style="margin-top: 4px;">Historical Academic Outcomes</h2>
-          </div>
-          <span class="badge badge-amber">Awaiting authorized data</span>
-        </div>
-        <div class="historical-placeholder">
-          <p style="font-size: var(--text-sm); color: var(--ink-soft);">
-            Aggregate historical grade outcomes for <strong>${esc(c.id)}</strong> are not yet published.
-            We never display fabricated grade averages or unapproved institutional records.
-            When university-approved, FERPA-compliant aggregate data is reviewed by advising,
-            groups below the privacy threshold (n &lt; 10) will remain suppressed.
-          </p>
-          <div class="historical-metrics-preview" aria-hidden="true">
-            <div><strong>—</strong>Average grade (planned)</div>
-            <div><strong>—</strong>Completion / W rate (planned)</div>
-            <div><strong>—</strong>Retake rate (planned)</div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-  return '';
+  if (!hist?.summary) return '';
+  return `<section class="panel detail-section"><h2>Historical outcomes</h2><p>${esc(hist.summary)}</p></section>`;
 }
 
 function renderPage(c, reviews) {
@@ -322,7 +240,7 @@ function renderPage(c, reviews) {
       <div>
         <div class="course-hero-code">
           <span class="course-code">${esc(c.id)}</span>
-          <span class="mcat-badge ${mcatClass}">${esc(c.mcat)} MCAT</span>
+          <span class="mcat-badge ${mcatClass}">MCAT · ${esc(c.mcat)}</span>
         </div>
         <h1>${esc(c.title)}</h1>
         <div class="course-meta-row">
@@ -330,7 +248,7 @@ function renderPage(c, reviews) {
           <span>·</span>
           <span>${esc(formatLabel)}</span>
           <span>·</span>
-          <span>${esc(c.offered)}</span>
+          <span>${esc(activePlan.name)}</span>
         </div>
         <div class="course-hero-actions">
           <div class="hero-add-group">
@@ -338,10 +256,10 @@ function renderPage(c, reviews) {
               ${activePlan.terms.map((t) => `<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('')}
             </select>
             <button type="button" class="btn btn-soft" id="quick-add-btn">
-              ${icon('plus')} Add to ${esc(activePlan.name)}
+              ${icon('plus')} Add to planner
             </button>
           </div>
-          <a class="btn btn-primary" href="rate.html?id=${encodeURIComponent(c.id)}">Submit Student Review</a>
+          <a class="btn btn-primary" href="rate.html?id=${encodeURIComponent(c.id)}">Rate course</a>
         </div>
       </div>
       <div class="hero-credit-box tabular">
@@ -352,25 +270,14 @@ function renderPage(c, reviews) {
 
     <div class="detail-layout">
       <div class="detail-stack">
+        ${reviews.length ? renderStudentExperienceSection(c, reviews) : ''}
         ${renderProfileTabs(c)}
-        ${renderPrepSection(c)}
-        ${renderStudentExperienceSection(c, reviews)}
+        ${!c.profile ? `<section class="panel detail-section">${renderPrepSection(c)}</section>` : ''}
+        ${reviews.length ? renderAdvice(reviews) : renderStudentExperienceSection(c, reviews)}
         ${renderHistoricalSection(c)}
       </div>
 
       <aside class="detail-sidebar">
-        <div class="panel">
-          <span class="eyebrow">At a Glance</span>
-          <div class="sidebar-kv">
-            <div><span>Course code</span><strong>${esc(c.id)}</strong></div>
-            <div><span>Category</span><strong>${esc(subject?.short || c.subject)}</strong></div>
-            <div><span>Credits</span><strong class="tabular">${c.credits}</strong></div>
-            <div><span>Format</span><strong>${esc(formatLabel)}</strong></div>
-            <div><span>MCAT relevance</span><strong>${esc(c.mcat)}</strong></div>
-            <div><span>Offering pattern</span><strong>${esc(c.offered)}</strong></div>
-          </div>
-        </div>
-
         <div class="panel">
           <span class="eyebrow">Related Courses</span>
           <div class="related-list">
@@ -395,10 +302,20 @@ function renderPage(c, reviews) {
 
   // Wire tabs with full keyboard navigation
   const tabs = host.querySelectorAll('[role="tab"]');
-  tabs.forEach((tab) => {
+  tabs.forEach((tab, index) => {
+    tab.tabIndex = index ? -1 : 0;
+    tab.addEventListener('keydown', e => {
+      const keys = {ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:tabs.length-1};
+      if (!Object.hasOwn(keys,e.key)) return;
+      e.preventDefault();
+      const next = tabs[(keys[e.key]+tabs.length)%tabs.length];
+      next.click();
+      next.focus();
+    });
     tab.addEventListener('click', () => {
       tabs.forEach((t) => {
         const selected = t === tab;
+        t.tabIndex = selected ? 0 : -1;
         t.setAttribute('aria-selected', String(selected));
         const pane = document.getElementById(`pane-${t.dataset.pane}`);
         if (pane) pane.hidden = !selected;
