@@ -71,15 +71,7 @@ export function initLayout(activePage = '') {
 
   const navHost = document.querySelector('[data-nav]');
   if (navHost) {
-    const isPrototype = CONFIG.backendMode === 'local-prototype';
     navHost.innerHTML = `
-      ${isPrototype ? `
-        <div class="site-notice" role="note">
-          Independent student-built prototype — not officially affiliated with BYU-Idaho.
-          Reviews and plans currently save locally in your browser.
-          <a href="trust.html">Data &amp; Transparency</a>
-        </div>
-      ` : ''}
       <header class="topbar" id="site-header">
         <div class="topbar-inner">
           <a class="brand" href="index.html" aria-label="BYUI Pre-Med Course Guide home">

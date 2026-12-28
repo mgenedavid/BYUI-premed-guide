@@ -284,21 +284,6 @@ button, input, select, textarea {
   cursor: pointer;
 }
 
-/* Prototype Banner (subtle, honest, non-intrusive) */
-.site-notice {
-  background: var(--navy-900);
-  color: #d7e3f0;
-  font-size: 0.78rem;
-  text-align: center;
-  padding: 7px 16px;
-  line-height: 1.4;
-}
-
-.site-notice a {
-  color: #93c5fd;
-  font-weight: 600;
-}
-
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -961,7 +946,6 @@ dialog.modal::backdrop {
 /* Print */
 @media print {
   .topbar,
-  .site-notice,
   .site-footer,
   .toast-region,
   .no-print {
