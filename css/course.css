@@ -105,7 +105,7 @@
 /* Main detail sections */
 .detail-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.55fr);
+  grid-template-columns: minmax(0, 1.38fr) minmax(290px, 0.62fr);
   gap: var(--sp-6);
   align-items: start;
   margin-top: var(--sp-6);
@@ -114,7 +114,7 @@
 .detail-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-6);
+  gap: var(--sp-5);
 }
 
 .detail-section h2 {
@@ -126,6 +126,72 @@
 .detail-section p {
   color: var(--ink-soft);
   line-height: 1.65;
+}
+
+/* Collapsible accordion panels (Course Overview, Prerequisites & Preparation) */
+.accordion-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.accordion-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: 20px 24px;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--t-fast);
+}
+
+.accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-summary:hover {
+  background: var(--surface-alt);
+}
+
+.accordion-summary h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.accordion-chevron {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+.accordion-chevron::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--blue-700);
+  border-bottom: 2px solid var(--blue-700);
+  transform: rotate(45deg) translate(-1px, -1px);
+  transition: transform var(--t-base) var(--ease);
+}
+
+.accordion-panel[open] .accordion-chevron::before {
+  transform: rotate(-135deg) translate(-1px, -1px);
+}
+
+.accordion-panel[open] .accordion-summary {
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--surface-alt);
+}
+
+.accordion-body {
+  padding: 22px 24px 24px;
 }
 
 /* Course detail tabs (for BIO 180 and future full guides) */
@@ -386,9 +452,9 @@
 
 .historical-metrics-preview {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: var(--sp-4);
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: var(--sp-3);
 }
 
 .historical-metrics-preview div {
@@ -398,13 +464,26 @@
   padding: 10px 12px;
   font-size: var(--text-xs);
   color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
 
 .historical-metrics-preview strong {
-  display: block;
   color: var(--subtle);
-  font-size: 1.1rem;
-  margin-bottom: 2px;
+  font-size: 1rem;
+}
+
+/* Sidebar Historical Outcomes tweaks */
+.detail-sidebar .historical-outcomes-panel h2 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin-bottom: 0;
+}
+
+.detail-sidebar .historical-placeholder {
+  padding: 14px;
 }
 
 /* Reviews list */

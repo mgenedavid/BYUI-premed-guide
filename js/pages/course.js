@@ -1,5 +1,5 @@
 import { initLayout, esc, icon, toast } from '../components/layout.js';
-import { getCourse, getMcatClass, getRelatedCourses, SUBJECTS } from '../data/courses.js';
+import { getCourse, getMcatClass, getRelatedCourses } from '../data/courses.js';
 import { getHistoricalCourseProfile, getRecommendedPrep } from '../data/analytics-schema.js';
 import { ReviewService, PlanService, summarizeCourseReviews } from '../services/store.js';
 
@@ -31,139 +31,151 @@ function renderProfileTabs(c) {
   const p = c.profile;
   if (!p) {
     return `
-      <div class="panel detail-section">
-        <h2>Course Overview</h2>
-        <p>
-          Detailed unit-by-unit expectations, grading structure, and curated study resources for
-          <strong>${esc(c.id)}</strong> are still being compiled by students and advisors.
-          See <a href="course.html?id=BIO%20180">BIO 180</a> for our reference course profile format.
-        </p>
-        <div class="callout info" style="margin-top: 18px;">
-          ${icon('info')}
-          <div>
-            <strong>Have you taken ${esc(c.id)}?</strong> Sharing practical advice and study strategies
-            helps build this guide for future BYU-Idaho pre-med students.
-            <a href="rate.html?id=${encodeURIComponent(c.id)}">Submit a review →</a>
+      <details class="panel detail-section accordion-panel">
+        <summary class="accordion-summary">
+          <h2>Course Overview</h2>
+          <span class="accordion-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="accordion-body">
+          <p>
+            Detailed unit-by-unit expectations, grading structure, and curated study resources for
+            <strong>${esc(c.id)}</strong> are still being compiled by students and advisors.
+            See <a href="course.html?id=BIO%20180">BIO 180</a> for an example of a detailed course guide.
+          </p>
+          <div class="callout info" style="margin-top: 18px;">
+            ${icon('info')}
+            <div>
+              <strong>Have you taken ${esc(c.id)}?</strong> Sharing practical advice and study strategies
+              helps build this guide for future BYU-Idaho pre-med students.
+              <a href="rate.html?id=${encodeURIComponent(c.id)}">Submit a review →</a>
+            </div>
           </div>
         </div>
-      </div>
+      </details>
     `;
   }
 
   return `
-    <div class="panel detail-section">
-      <div class="panel-header" style="margin-bottom: 6px;">
+    <details class="panel detail-section accordion-panel">
+      <summary class="accordion-summary">
         <h2>Course Overview</h2>
-        <span class="badge badge-blue">Reference Profile Template</span>
-      </div>
-      <p>${esc(p.overview)}</p>
+        <span class="accordion-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="accordion-body">
+        <p>${esc(p.overview)}</p>
 
-      <div class="detail-tabs" role="tablist" aria-label="Course details">
-        <button type="button" class="detail-tab" role="tab" id="tab-outline" aria-controls="pane-outline" aria-selected="true" data-pane="outline">Units &amp; Outline</button>
-        <button type="button" class="detail-tab" role="tab" id="tab-grading" aria-controls="pane-grading" aria-selected="false" data-pane="grading">Exams &amp; Grading</button>
-        <button type="button" class="detail-tab" role="tab" id="tab-resources" aria-controls="pane-resources" aria-selected="false" data-pane="resources">Study Resources</button>
-        <button type="button" class="detail-tab" role="tab" id="tab-planning" aria-controls="pane-planning" aria-selected="false" data-pane="planning">Planning Advice</button>
-      </div>
+        <div class="detail-tabs" role="tablist" aria-label="Course details">
+          <button type="button" class="detail-tab" role="tab" id="tab-outline" aria-controls="pane-outline" aria-selected="true" data-pane="outline">Units &amp; Outline</button>
+          <button type="button" class="detail-tab" role="tab" id="tab-grading" aria-controls="pane-grading" aria-selected="false" data-pane="grading">Exams &amp; Grading</button>
+          <button type="button" class="detail-tab" role="tab" id="tab-resources" aria-controls="pane-resources" aria-selected="false" data-pane="resources">Study Resources</button>
+          <button type="button" class="detail-tab" role="tab" id="tab-planning" aria-controls="pane-planning" aria-selected="false" data-pane="planning">Planning Advice</button>
+        </div>
 
-      <div id="pane-outline" role="tabpanel" aria-labelledby="tab-outline">
-        <p style="margin-bottom: 14px; font-size: var(--text-sm); color: var(--muted);">
-          Five instructional units from the supplied course outline:
-        </p>
-        <div class="unit-list">
-          ${p.units
-            .map(
-              (u) => `
-                <div class="unit-item">
-                  <span class="unit-num tabular">${u.num}</span>
-                  <div>
-                    <h3>${esc(u.title)}</h3>
-                    <p>${esc(u.summary)}</p>
+        <div id="pane-outline" role="tabpanel" aria-labelledby="tab-outline">
+          <p style="margin-bottom: 14px; font-size: var(--text-sm); color: var(--muted);">
+            Five instructional units from the supplied course outline:
+          </p>
+          <div class="unit-list">
+            ${p.units
+              .map(
+                (u) => `
+                  <div class="unit-item">
+                    <span class="unit-num tabular">${u.num}</span>
+                    <div>
+                      <h3>${esc(u.title)}</h3>
+                      <p>${esc(u.summary)}</p>
+                    </div>
                   </div>
-                </div>
-              `
-            )
-            .join('')}
+                `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div id="pane-grading" role="tabpanel" aria-labelledby="tab-grading" hidden>
+          <p style="margin-bottom: 14px;"><strong>Exam structure:</strong> ${esc(p.examStructure)}</p>
+          <div class="grade-bars">
+            ${p.grading
+              .map((g, i) => {
+                const fillClass = i === 0 ? '' : i === 1 ? 'muted-fill' : 'soft-fill';
+                return `
+                  <div class="grade-bar-row">
+                    <div class="grade-bar-meta">
+                      <span><strong>${esc(g.label)}</strong> · <span class="muted">${esc(g.note)}</span></span>
+                      <strong class="tabular">~${g.pct}%</strong>
+                    </div>
+                    <div class="bar-track" aria-hidden="true">
+                      <div class="bar-fill ${fillClass}" style="width: ${g.pct}%"></div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+          <p style="font-size: var(--text-xs); color: var(--muted); margin-top: 12px;">${esc(p.gradingNote)}</p>
+        </div>
+
+        <div id="pane-resources" role="tabpanel" aria-labelledby="tab-resources" hidden>
+          <div class="resource-list">
+            ${p.resources
+              .map(
+                (r) => `
+                  <div class="resource-item">
+                    <div>
+                      <span class="badge badge-neutral" style="margin-bottom: 6px;">${esc(r.type)}</span>
+                      <h3>${esc(r.title)}</h3>
+                      <p>${esc(r.description)}</p>
+                    </div>
+                    ${r.url
+                      ? `<a class="resource-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open ${icon('external')}</a>`
+                      : ''}
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div id="pane-planning" role="tabpanel" aria-labelledby="tab-planning" hidden>
+          <p>${esc(p.planningAdvice)}</p>
+          <div class="callout amber" style="margin-top: 16px;">
+            ${icon('alert')}
+            <div>${esc(p.planningAdviceSource)}</div>
+          </div>
         </div>
       </div>
-
-      <div id="pane-grading" role="tabpanel" aria-labelledby="tab-grading" hidden>
-        <p style="margin-bottom: 14px;"><strong>Exam structure:</strong> ${esc(p.examStructure)}</p>
-        <div class="grade-bars">
-          ${p.grading
-            .map((g, i) => {
-              const fillClass = i === 0 ? '' : i === 1 ? 'muted-fill' : 'soft-fill';
-              return `
-                <div class="grade-bar-row">
-                  <div class="grade-bar-meta">
-                    <span><strong>${esc(g.label)}</strong> · <span class="muted">${esc(g.note)}</span></span>
-                    <strong class="tabular">~${g.pct}%</strong>
-                  </div>
-                  <div class="bar-track" aria-hidden="true">
-                    <div class="bar-fill ${fillClass}" style="width: ${g.pct}%"></div>
-                  </div>
-                </div>
-              `;
-            })
-            .join('')}
-        </div>
-        <p style="font-size: var(--text-xs); color: var(--muted); margin-top: 12px;">${esc(p.gradingNote)}</p>
-      </div>
-
-      <div id="pane-resources" role="tabpanel" aria-labelledby="tab-resources" hidden>
-        <div class="resource-list">
-          ${p.resources
-            .map(
-              (r) => `
-                <div class="resource-item">
-                  <div>
-                    <span class="badge badge-neutral" style="margin-bottom: 6px;">${esc(r.type)}</span>
-                    <h3>${esc(r.title)}</h3>
-                    <p>${esc(r.description)}</p>
-                  </div>
-                  ${r.url
-                    ? `<a class="resource-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open ${icon('external')}</a>`
-                    : ''}
-                </div>
-              `
-            )
-            .join('')}
-        </div>
-      </div>
-
-      <div id="pane-planning" role="tabpanel" aria-labelledby="tab-planning" hidden>
-        <p>${esc(p.planningAdvice)}</p>
-        <div class="callout amber" style="margin-top: 16px;">
-          ${icon('alert')}
-          <div>${esc(p.planningAdviceSource)}</div>
-        </div>
-      </div>
-    </div>
+    </details>
   `;
 }
 
 function renderPrepSection(c) {
   const recommended = getRecommendedPrep(c.id);
   return `
-    <div class="panel detail-section">
-      <h2>Prerequisites &amp; Preparation</h2>
-      <p style="font-size: var(--text-sm); margin-bottom: 16px;">
-        We intentionally separate official university registration rules from optional preparation recommendations.
-      </p>
-      <div class="prep-grid">
-        <div class="prep-box">
-          <span class="badge badge-navy">Official Requirement</span>
-          <h3>Official Prerequisites</h3>
-          <p>${esc(c.officialPrereqs)}</p>
-        </div>
-        <div class="prep-box">
-          <span class="badge badge-blue">Optional · Advisor Reviewed</span>
-          <h3>Recommended Academic Preparation</h3>
-          ${recommended
-            ? `<p>${esc(recommended.summary)}</p>`
-            : `<p class="muted">Not yet published. Once authorized historical sequencing data is analyzed and reviewed by advisors, optional preparation notes will appear here separately from official prerequisites.</p>`}
+    <details class="panel detail-section accordion-panel">
+      <summary class="accordion-summary">
+        <h2>Prerequisites &amp; Preparation</h2>
+        <span class="accordion-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="accordion-body">
+        <p style="font-size: var(--text-sm); margin-bottom: 16px;">
+          We intentionally separate official university registration rules from optional preparation recommendations.
+        </p>
+        <div class="prep-grid">
+          <div class="prep-box">
+            <span class="badge badge-navy">Official Requirement</span>
+            <h3>Official Prerequisites</h3>
+            <p>${esc(c.officialPrereqs)}</p>
+          </div>
+          <div class="prep-box">
+            <span class="badge badge-blue">Optional · Advisor Reviewed</span>
+            <h3>Recommended Academic Preparation</h3>
+            ${recommended
+              ? `<p>${esc(recommended.summary)}</p>`
+              : `<p class="muted">Not yet published. Once authorized historical sequencing data is analyzed and reviewed by advisors, optional preparation notes will appear here separately from official prerequisites.</p>`}
+          </div>
         </div>
       </div>
-    </div>
+    </details>
   `;
 }
 
@@ -192,7 +204,7 @@ function renderStudentExperienceSection(c, reviews) {
       </div>
       <p style="font-size: var(--text-sm);">
         Reflects perceived difficulty, study time, exam rigor, and resource usefulness from students who completed the course.
-        Separate from historical grade outcomes below.
+        Kept separate from Historical Academic Outcomes.
       </p>
 
       ${stats.lowSample ? `
@@ -280,25 +292,23 @@ function renderHistoricalSection(c) {
   const hist = getHistoricalCourseProfile(c.id);
   if (!hist) {
     return `
-      <div class="panel detail-section" id="historical-outcomes">
-        <div class="panel-header">
+      <div class="panel detail-section historical-outcomes-panel" id="historical-outcomes">
+        <div class="panel-header" style="margin-bottom: 10px;">
           <div>
-            <span class="eyebrow">Perspective 2 · Objective (Planned)</span>
+            <span class="eyebrow">Perspective 2 · School Data</span>
             <h2 style="margin-top: 4px;">Historical Academic Outcomes</h2>
           </div>
           <span class="badge badge-amber">Awaiting authorized data</span>
         </div>
         <div class="historical-placeholder">
-          <p style="font-size: var(--text-sm); color: var(--ink-soft);">
+          <p style="font-size: var(--text-xs); color: var(--ink-soft); line-height: 1.55;">
             Aggregate historical grade outcomes for <strong>${esc(c.id)}</strong> are not yet published.
-            We never display fabricated grade averages or unapproved institutional records.
-            When university-approved, FERPA-compliant aggregate data is reviewed by advising,
-            groups below the privacy threshold (n &lt; 10) will remain suppressed.
+            Once university-approved, FERPA-compliant data is reviewed by advising, groups under 10 students remain hidden.
           </p>
           <div class="historical-metrics-preview" aria-hidden="true">
-            <div><strong>—</strong>Average grade (planned)</div>
-            <div><strong>—</strong>Completion / W rate (planned)</div>
-            <div><strong>—</strong>Retake rate (planned)</div>
+            <div><span>Average grade (planned)</span><strong>—</strong></div>
+            <div><span>Completion / W rate (planned)</span><strong>—</strong></div>
+            <div><span>Retake rate (planned)</span><strong>—</strong></div>
           </div>
         </div>
       </div>
@@ -308,9 +318,7 @@ function renderHistoricalSection(c) {
 }
 
 function renderPage(c, reviews) {
-  const subject = SUBJECTS[c.subject];
   const mcatClass = getMcatClass(c.mcat);
-  const formatLabel = c.format === 'lab' ? 'Lab' : c.format === 'combined' ? 'Lecture + Lab' : 'Lecture';
   const related = getRelatedCourses(c, 4);
 
   const plans = PlanService.getAll();
@@ -333,15 +341,8 @@ function renderPage(c, reviews) {
           <span class="mcat-badge ${mcatClass}">${esc(c.mcat)} MCAT</span>
           ${c.showFormerLabel && c.previousCode ? `<span class="badge badge-neutral">Formerly ${esc(c.previousCode)}</span>` : ''}
         </div>
-        <h1>${esc(c.title)}</h1>
-        ${c.showFormerLabel && c.previousTitle ? `<p class="muted" style="font-size: var(--text-sm); margin: -6px 0 12px;">Formerly titled “${esc(c.previousTitle)}”</p>` : ''}
-        <div class="course-meta-row">
-          <span>${esc(subject?.name || c.subject)}</span>
-          <span>·</span>
-          <span>${esc(formatLabel)}</span>
-          <span>·</span>
-          <span>${esc(c.offered)}</span>
-        </div>
+        <h1 style="margin-bottom: 18px;">${esc(c.title)}</h1>
+        ${c.showFormerLabel && c.previousTitle ? `<p class="muted" style="font-size: var(--text-sm); margin: -10px 0 14px;">Formerly titled “${esc(c.previousTitle)}”</p>` : ''}
         <div class="course-hero-actions">
           <div class="hero-add-group">
             <select id="add-term-select" aria-label="Choose semester" style="padding: 10px 12px; border: 1px solid #c3d0de; border-radius: var(--r-md); background: var(--surface); font-size: var(--text-sm); font-weight: 600;">
@@ -364,46 +365,11 @@ function renderPage(c, reviews) {
       <div class="detail-stack">
         ${renderProfileTabs(c)}
         ${renderPrepSection(c)}
-        <div class="panel detail-section" id="how-data-works">
-          <span class="eyebrow">How to Read This Page</span>
-          <h2 style="margin-top: 4px;">Two Separate Sources of Data</h2>
-          <p style="font-size: var(--text-sm);">
-            We keep subjective student feedback and objective university data strictly separate,
-            because a course with a high average grade can still require heavy weekly study time.
-          </p>
-          <div class="prep-grid" style="margin-top: 14px;">
-            <div class="prep-box">
-              <span class="badge badge-blue">Source 1 · Student Reviews</span>
-              <h3>Student-Reported Experience</h3>
-              <p>Moderated peer feedback on perceived difficulty, exam rigor, weekly study hours, study resources, and practical advice.</p>
-            </div>
-            <div class="prep-box">
-              <span class="badge badge-navy">Source 2 · School Data</span>
-              <h3>Historical Academic Outcomes</h3>
-              <p>Authorized, FERPA-compliant aggregate school records (grades, completion, withdrawal, and retake rates) shown only after advisor review and small-group suppression.</p>
-            </div>
-          </div>
-          <p style="font-size: var(--text-xs); color: var(--muted); margin-top: 12px;">
-            Use both perspectives alongside official academic advising. <a href="trust.html">Read our Data &amp; Ethics Standards →</a>
-          </p>
-        </div>
         ${renderStudentExperienceSection(c, reviews)}
-        ${renderHistoricalSection(c)}
       </div>
 
       <aside class="detail-sidebar">
-        <div class="panel">
-          <span class="eyebrow">At a Glance</span>
-          <div class="sidebar-kv">
-            <div><span>Course code</span><strong>${esc(c.id)}</strong></div>
-            ${c.showFormerLabel && c.previousCode ? `<div><span>Former code</span><strong>${esc(c.previousCode)}</strong></div>` : ''}
-            <div><span>Category</span><strong>${esc(subject?.short || c.subject)}</strong></div>
-            <div><span>Credits</span><strong class="tabular">${c.credits}</strong></div>
-            <div><span>Format</span><strong>${esc(formatLabel)}</strong></div>
-            <div><span>MCAT relevance</span><strong>${esc(c.mcat)}</strong></div>
-            <div><span>Catalog basis</span><strong>2027-2028</strong></div>
-          </div>
-        </div>
+        ${renderHistoricalSection(c)}
 
         <div class="panel">
           <span class="eyebrow">Related Courses</span>
