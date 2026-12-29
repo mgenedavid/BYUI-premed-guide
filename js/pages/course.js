@@ -193,14 +193,19 @@ function renderStudentExperienceSection(c, reviews) {
 
   return `
     <div class="panel detail-section" id="student-experience">
-      <div class="panel-header">
+      <div class="panel-header" style="align-items: center;">
         <div>
           <span class="eyebrow">Perspective 1 · Subjective</span>
           <h2 style="margin-top: 4px;">Student-Reported Experience</h2>
         </div>
-        <span class="badge badge-neutral tabular">
-          ${stats.count ? `${stats.count} approved review${stats.count === 1 ? '' : 's'}` : '0 reviews'}
-        </span>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span class="badge badge-neutral tabular">
+            ${stats.count ? `${stats.count} approved review${stats.count === 1 ? '' : 's'}` : '0 reviews'}
+          </span>
+          <a class="btn btn-primary btn-sm" href="rate.html?id=${encodeURIComponent(c.id)}">
+            ${icon('star')} Rate This Course
+          </a>
+        </div>
       </div>
       <p style="font-size: var(--text-sm);">
         Reflects perceived difficulty, study time, exam rigor, and resource usefulness from students who completed the course.
@@ -352,7 +357,7 @@ function renderPage(c, reviews) {
               ${icon('plus')} Add to ${esc(activePlan.name)}
             </button>
           </div>
-          <a class="btn btn-primary" href="rate.html?id=${encodeURIComponent(c.id)}">Submit Student Review</a>
+          <a class="btn btn-primary" href="rate.html?id=${encodeURIComponent(c.id)}">${icon('star')} Rate This Course</a>
         </div>
       </div>
       <div class="hero-credit-box tabular">

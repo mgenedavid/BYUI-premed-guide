@@ -32,3 +32,33 @@ if (grid) {
     )
     .join('');
 }
+
+// Inline review picker: jumps straight to rate.html?id=<COURSE>
+const reviewForm = document.getElementById('cta-review-form');
+const reviewSelect = document.getElementById('cta-course-select');
+
+if (reviewSelect) {
+  const bySubject = Object.values(SUBJECTS).map((subj) => {
+    const items = COURSES
+      .filter((c) => c.subject === subj.key)
+      .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+    return `
+      <optgroup label="${esc(subj.name)}">
+        ${items.map((c) => `<option value="${esc(c.id)}">${esc(c.id)} — ${esc(c.title)}</option>`).join('')}
+      </optgroup>
+    `;
+  });
+  reviewSelect.insertAdjacentHTML('beforeend', bySubject.join(''));
+}
+
+if (reviewForm && reviewSelect) {
+  reviewForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const courseId = reviewSelect.value;
+    if (!courseId) {
+      reviewSelect.focus();
+      return;
+    }
+    window.location.href = `rate.html?id=${encodeURIComponent(courseId)}`;
+  });
+}

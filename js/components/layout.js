@@ -37,6 +37,7 @@ export const ICONS = Object.freeze({
   edit: '<svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
   trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16m-10 4v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   layers: '<svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>',
+  star: '<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.9 6.6 19.8l1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>',
   // Subject icons
   BIO: '<svg viewBox="0 0 24 24"><path d="M7 3c8 3 2 15 10 18M17 3C9 6 15 18 7 21M8.5 7h7M7.5 12h9M8.5 17h7"/></svg>',
   CHEM: '<svg viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M8.2 15h7.6"/></svg>',
@@ -118,34 +119,19 @@ export function initLayout(activePage = '') {
     footHost.innerHTML = `
       <footer class="site-footer">
         <div class="footer-inner">
-          <div class="footer-col">
-            <div class="footer-brand">BYUI Pre-Med Course Guide</div>
-            <p>
-              An independent, free, student-built resource helping BYU-Idaho pre-med students
-              choose courses and plan balanced semesters alongside academic advising.
-            </p>
+          <div class="footer-brand-wrap">
+            <span class="footer-brand">BYUI Pre-Med Course Guide</span>
+            <span class="footer-tagline">Independent student-built resource · Not an official BYU-Idaho website.</span>
           </div>
-          <div class="footer-col">
-            <h4>Explore</h4>
-            <ul class="footer-links">
-              <li><a href="courses.html">Course Guide</a></li>
-              <li><a href="planner.html">Semester Planner</a></li>
-              <li><a href="roadmap.html">Academic Pathways</a></li>
-              <li><a href="about.html">About This Project</a></li>
-              <li><a href="trust.html">Trust &amp; Transparency</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Contact &amp; Community</h4>
-            <ul class="footer-links">
-              <li><a href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a></li>
-              <li><a href="${esc(CONFIG.youtubeUrl)}" target="_blank" rel="noopener noreferrer">Road to Med School (BYUI) ↗</a></li>
-            </ul>
-          </div>
+          <nav class="footer-links" aria-label="Footer">
+            <a href="about.html">About</a>
+            <a href="trust.html">Trust &amp; Transparency</a>
+            <a href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a>
+          </nav>
         </div>
         <div class="footer-bottom">
-          <span>© 2026 BYUI Pre-Med Course Guide · Prototype v5.0</span>
-          <span>Not an official BYU-Idaho website. Always confirm requirements with official advising and the current catalog.</span>
+          <span>© 2026 BYUI Pre-Med Course Guide</span>
+          <span>Always confirm requirements with your advisor and the official catalog.</span>
         </div>
       </footer>
     `;

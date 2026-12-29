@@ -224,109 +224,8 @@
   gap: 5px;
 }
 
-/* Two Primary Tools */
-.tools-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 26px;
-  align-items: stretch;
-}
-
-.tool-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-xl);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-.tool-card-head {
-  padding: var(--sp-6) var(--sp-7);
-  color: #fff;
-}
-
-.tool-card-head.blue {
-  background: linear-gradient(135deg, var(--blue-700), var(--blue-900));
-}
-
-.tool-card-head.navy {
-  background: linear-gradient(135deg, var(--navy-800), var(--navy-950));
-}
-
-.tool-card-head .tool-kicker {
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.78);
-  font-weight: 700;
-  margin-bottom: 6px;
-  display: block;
-}
-
-.tool-card-head h3 {
-  font-family: var(--font-serif);
-  font-size: 1.75rem;
-  color: #fff;
-  margin-bottom: 6px;
-}
-
-.tool-card-head p {
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 0.96rem;
-}
-
-.tool-card-body {
-  padding: var(--sp-6) var(--sp-7) var(--sp-7);
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.tool-features {
-  list-style: none;
-  margin: 0 0 var(--sp-6);
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  flex: 1;
-}
-
-.tool-features li {
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 14px;
-  align-items: start;
-}
-
-.tool-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--blue-50);
-  color: var(--blue-700);
-  display: grid;
-  place-items: center;
-}
-
-.tool-features strong {
-  display: block;
-  color: var(--navy-900);
-  font-size: 0.98rem;
-  margin-bottom: 2px;
-}
-
-.tool-features span {
-  display: block;
-  color: var(--muted);
-  font-size: var(--text-sm);
-  line-height: 1.48;
-}
-
-/* Three Pillars of Evidence (mission section) */
-.pillars-panel {
+/* Feature 2: Balanced vs Overloaded Semester Comparison */
+.compare-panel {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
@@ -334,58 +233,128 @@
   box-shadow: var(--shadow-xs);
 }
 
-.pillars-head {
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.example-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.example-card.is-balanced {
+  border-top: 3px solid var(--green-700);
+}
+
+.example-card.is-heavy {
+  border-top: 3px solid var(--red-700);
+}
+
+.example-card-head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--sp-5);
-  margin-bottom: var(--sp-6);
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
-.pillars-head h2 {
-  font-family: var(--font-serif);
-  font-size: var(--text-2xl);
-  margin-top: 6px;
+.example-card-head strong {
+  font-size: var(--text-sm);
+  color: var(--navy-900);
 }
 
-.pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-6);
+.example-courses {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.pillar-item {
-  border-top: 2px solid var(--blue-200);
-  padding-top: var(--sp-4);
-}
-
-.pillar-num {
-  font-family: var(--font-serif);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--blue-700);
-  margin-bottom: 6px;
-  display: block;
-}
-
-.pillar-item h3 {
-  font-size: 1.06rem;
-  margin-bottom: 6px;
-}
-
-.pillar-item p {
+.example-courses li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm);
   font-size: var(--text-sm);
   color: var(--ink-soft);
-  line-height: 1.55;
 }
 
-/* Share CTA Band */
+.example-courses strong {
+  color: var(--navy-900);
+}
+
+.example-courses small {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.example-meter {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.example-meter-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.example-track {
+  height: 8px;
+  background: #e3eaf2;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.example-track i {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+}
+
+.example-track i.balanced {
+  background: var(--green-700);
+}
+
+.example-track i.heavy {
+  background: var(--red-700);
+}
+
+.compare-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Share CTA Band with direct course review picker */
 .cta-band {
   background: linear-gradient(125deg, var(--blue-700), var(--blue-800));
   color: #fff;
   border-radius: var(--r-xl);
-  padding: clamp(32px, 4.5vw, 52px) clamp(24px, 4vw, 48px);
+  padding: clamp(28px, 4vw, 44px) clamp(22px, 4vw, 42px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -394,17 +363,47 @@
   box-shadow: var(--shadow-sm);
 }
 
+.cta-copy {
+  flex: 1 1 320px;
+}
+
 .cta-band h2 {
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
   color: #fff;
   margin-bottom: 8px;
 }
 
 .cta-band p {
   color: #e2eef9;
-  max-width: 58ch;
-  font-size: 0.98rem;
+  max-width: 54ch;
+  font-size: 0.96rem;
+}
+
+.cta-review-form {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  flex-wrap: wrap;
+  flex: 0 1 460px;
+  min-width: 0;
+}
+
+.cta-review-form select {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: #fff;
+  color: var(--navy-900);
+  font-size: 0.94rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(10, 21, 38, 0.14);
+}
+
+.cta-review-form button {
+  white-space: nowrap;
 }
 
 @media (max-width: 1120px) {
@@ -414,9 +413,16 @@
 }
 
 @media (max-width: 860px) {
-  .tools-grid,
-  .pillars-grid {
+  .example-grid {
     grid-template-columns: 1fr;
+  }
+  .compare-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cta-review-form {
+    width: 100%;
+    flex-basis: 100%;
   }
   .fact-strip-inner {
     grid-template-columns: repeat(2, 1fr);

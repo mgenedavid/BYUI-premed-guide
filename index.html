@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/base.css?v=5.2">
+  <link rel="stylesheet" href="css/home.css?v=5.2">
 </head>
 <body>
   <div data-nav></div>
@@ -50,108 +50,81 @@
       <div class="subject-grid" id="subject-grid"></div>
     </section>
 
-    <section class="home-section" aria-labelledby="tools-heading">
-      <div class="section-intro">
-        <span class="eyebrow">Core Tools</span>
-        <h2 id="tools-heading">Two Tools. One Clearer Path.</h2>
-        <p>Focused strictly on course selection, workload awareness, and balanced semester planning.</p>
-      </div>
+    <section class="home-section" aria-labelledby="balance-heading">
+      <div class="compare-panel reveal">
+        <div class="section-intro" style="margin-bottom: var(--sp-6);">
+          <span class="eyebrow">Plan Smarter</span>
+          <h2 id="balance-heading">Don’t Stack All Your Hard Sciences Late</h2>
+          <p>See how spreading demanding classes across semesters changes your week — before registration opens.</p>
+        </div>
 
-      <div class="tools-grid">
-        <article class="tool-card reveal">
-          <div class="tool-card-head blue">
-            <span class="tool-kicker">Tool 1</span>
-            <h3>Course Guide</h3>
-            <p>Know what a class actually expects before you enroll.</p>
-          </div>
-          <div class="tool-card-body">
-            <ul class="tool-features">
-              <li>
-                <span class="tool-icon" aria-hidden="true">
-                  <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span>
-                </span>
-                <div>
-                  <strong>Beyond catalog descriptions</strong>
-                  <span>See unit outlines, exam weightings, study resources, and practical preparation notes.</span>
-                </div>
-              </li>
-              <li>
-                <span class="tool-icon" aria-hidden="true">
-                  <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7 2.8 5-2.8 5-2.8-5L12 7Z"/></svg></span>
-                </span>
-                <div>
-                  <strong>Student experiences &amp; future data</strong>
-                  <span>Perceived difficulty and weekly hours kept clearly separate from future historical outcomes.</span>
-                </div>
-              </li>
-              <li>
-                <span class="tool-icon" aria-hidden="true">
-                  <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Zm16 0A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"/></svg></span>
-                </span>
-                <div>
-                  <strong>Moderated peer advice</strong>
-                  <span>Actionable study advice focused on the course — not personal professor reviews.</span>
-                </div>
-              </li>
+        <div class="example-grid">
+          <article class="example-card is-balanced">
+            <div class="example-card-head">
+              <span class="badge badge-green">Balanced Semester</span>
+              <strong class="tabular">13 CR</strong>
+            </div>
+            <ul class="example-courses">
+              <li><span><strong>BIO 180</strong> · Intro to Biology I</span><small>3 CR</small></li>
+              <li><span><strong>BIO 180L</strong> · Biology I Lab</span><small>1 CR</small></li>
+              <li><span><strong>MATH 110X</strong> · College Algebra</span><small>3 CR</small></li>
+              <li><span><strong>GE / Religion</strong> · Lighter requirements</span><small>6 CR</small></li>
             </ul>
-            <a class="btn btn-primary btn-block" href="courses.html">Explore Courses →</a>
-          </div>
-        </article>
+            <div class="example-meter">
+              <div class="example-meter-label">
+                <span>Estimated weekly study time</span>
+                <strong style="color: var(--green-700);">Manageable pace</strong>
+              </div>
+              <div class="example-track"><i class="balanced" style="width: 48%;"></i></div>
+            </div>
+          </article>
 
-        <article class="tool-card reveal">
-          <div class="tool-card-head navy">
-            <span class="tool-kicker">Tool 2</span>
-            <h3>Semester Planner</h3>
-            <p>Spread demanding science courses across your degree thoughtfully.</p>
-          </div>
-          <div class="tool-card-body">
-            <ul class="tool-features">
-              <li>
-                <span class="tool-icon" aria-hidden="true">
-                  <span class="icon"><svg viewBox="0 0 24 24"><path d="M7 2v3m10-3v3M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg></span>
-                </span>
-                <div>
-                  <strong>Build realistic semesters</strong>
-                  <span>Combine pre-med courses with religion, GE, major classes, and electives in one workspace.</span>
-                </div>
-              </li>
-              <li>
-                <span class="tool-icon" aria-hidden="true">
-                  <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></span>
-                </span>
-                <div>
-                  <strong>Fast multi-column picker</strong>
-                  <span>Filter by subject, search all courses at once, drag between terms, or click + to add.</span>
-                </div>
-              </li>
-              <li>
-                <span class="tool-icon" aria-hidden="true">
-                  <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-                </span>
-                <div>
-                  <strong>Compare Plan A vs. Plan B</strong>
-                  <span>Save alternate schedules, print a clean advising handout, or export JSON anytime.</span>
-                </div>
-              </li>
+          <article class="example-card is-heavy">
+            <div class="example-card-head">
+              <span class="badge badge-red">Overloaded Semester</span>
+              <strong class="tabular">13 CR</strong>
+            </div>
+            <ul class="example-courses">
+              <li><span><strong>CHEM 351</strong> · Organic Chemistry I</span><small>3 CR</small></li>
+              <li><span><strong>CHEM 351L</strong> · Organic Chem I Lab</span><small>1 CR</small></li>
+              <li><span><strong>PH 105</strong> · Intro Applied Physics I</span><small>4 CR</small></li>
+              <li><span><strong>BIO 461</strong> · Principles of Physiology</span><small>5 CR</small></li>
             </ul>
-            <a class="btn btn-navy btn-block" href="planner.html">Open Semester Planner →</a>
-          </div>
-        </article>
+            <div class="example-meter">
+              <div class="example-meter-label">
+                <span>Same credit count — very different workload</span>
+                <strong style="color: var(--red-700);">High burnout risk</strong>
+              </div>
+              <div class="example-track"><i class="heavy" style="width: 94%;"></i></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="compare-footer">
+          <p class="muted" style="font-size: var(--text-xs);">Illustrative comparison based on 2027–2028 catalog credits. Always confirm prerequisites with advising.</p>
+          <a class="btn btn-navy btn-lg" href="planner.html">Try the Semester Planner →</a>
+        </div>
       </div>
     </section>
 
     <section class="home-section">
       <div class="cta-band reveal">
-        <div>
+        <div class="cta-copy">
           <h2>Your Experience Can Save Someone’s Semester</h2>
-          <p>Already completed a core pre-med class? Share realistic weekly hours, concurrent science classes, and what helped you prepare.</p>
+          <p>Already taken a pre-med class? Pick it below to jump straight into the review form — no account required.</p>
         </div>
-        <a class="btn btn-white btn-lg" href="courses.html">Choose a Course to Review</a>
+        <form class="cta-review-form" id="cta-review-form">
+          <label for="cta-course-select" class="sr-only">Choose a course to review</label>
+          <select id="cta-course-select" aria-label="Choose a course to review">
+            <option value="">Choose a course…</option>
+          </select>
+          <button type="submit" class="btn btn-white btn-lg">Write a Review →</button>
+        </form>
       </div>
     </section>
   </main>
 
   <div data-foot></div>
-  <script type="module" src="js/pages/home.js"></script>
+  <script type="module" src="js/pages/home.js?v=5.2"></script>
 </body>
 </html>

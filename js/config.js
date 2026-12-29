@@ -40,5 +40,4 @@ export const CONFIG = Object.freeze({
   },
 
   contactEmail: 'mgenedavid@gmail.com',
-  youtubeUrl: 'https://www.youtube.com/@RoadToMedSchoolBYU',
 });
