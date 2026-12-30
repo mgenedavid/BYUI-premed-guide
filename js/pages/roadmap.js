@@ -1,4 +1,4 @@
-import { initLayout, esc, icon, toast } from '../components/layout.js';
+import { initLayout, esc, icon, toast } from '../components/layout.js?v=5.3';
 import { PATHWAYS } from '../data/pathways.js';
 import { getCourse } from '../data/courses.js';
 import { PlanService } from '../services/store.js';

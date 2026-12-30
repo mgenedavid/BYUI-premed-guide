@@ -201,45 +201,22 @@ button, input, select, textarea {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
-  color: #fff;
+  color: rgba(255, 255, 255, 0.96);
   text-decoration: none;
-  font-weight: 700;
-  font-size: 1.03rem;
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: normal;
+  padding: 8px 12px;
+  margin-left: -12px;
+  border-radius: var(--r-sm);
+  transition: background var(--t-fast), color var(--t-fast);
   white-space: nowrap;
 }
 
 .brand:hover {
   color: #fff;
-  opacity: 0.94;
-}
-
-.brandmark {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: #fff;
-  color: var(--blue-700);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 1.15rem;
-  box-shadow: 0 2px 6px rgba(10, 21, 38, 0.16);
-}
-
-.brand-label {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.12;
-}
-
-.brand-label small {
-  font-size: 0.68rem;
-  font-weight: 500;
-  opacity: 0.85;
-  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .topbar nav {
@@ -910,8 +887,9 @@ dialog.modal::backdrop {
 }
 
 @media (max-width: 580px) {
-  .brand-label small {
-    display: none;
+  .brand {
+    padding: 8px 6px;
+    margin-left: -6px;
   }
 
   .footer-links {

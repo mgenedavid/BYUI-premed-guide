@@ -1,6 +1,5 @@
-import { initLayout, esc, icon, toast } from '../components/layout.js';
+import { initLayout, esc, icon, toast } from '../components/layout.js?v=5.3';
 import { COURSES, SUBJECTS, LECTURE_LAB_PAIRS, getCourse } from '../data/courses.js';
-import { getCourseCombinationInsight } from '../data/analytics-schema.js';
 import { PlanService, ReviewService, summarizeCourseReviews } from '../services/store.js';
 
 initLayout('planner');
@@ -11,11 +10,17 @@ let activeCategory = 'BIO';
 let searchQuery = '';
 let reviewsByCourse = {};
 let editingCustomRef = null; // { termId, uid } | null
+let editingMcatRef = null;   // { termId, uid } | null
+
+// Toolbar icons & labels
+document.getElementById('btn-rename-plan').innerHTML = `${icon('edit')}<span>Rename</span>`;
+document.getElementById('btn-duplicate-plan').innerHTML = `${icon('copy')}<span>Save Copy</span>`;
+document.getElementById('btn-delete-plan').innerHTML = `${icon('trash')}<span>Delete</span>`;
+document.getElementById('btn-print').innerHTML = `${icon('print')}<span>Print / PDF</span>`;
 
 // DOM references
 const planSelect = document.getElementById('plan-select');
 const termsHost = document.getElementById('terms-host');
-const insightsHost = document.getElementById('insights-host');
 const libSearch = document.getElementById('lib-search');
 const libClear = document.getElementById('lib-clear');
 const libCats = document.getElementById('lib-cats');
@@ -24,6 +29,8 @@ const libGrid = document.getElementById('lib-grid');
 const targetTermSelect = document.getElementById('target-term');
 const saveStatus = document.getElementById('save-status');
 const deletePlanBtn = document.getElementById('btn-delete-plan');
+const mcatExtraCard = document.getElementById('mcat-extra-card');
+const mcatExtraMeta = document.getElementById('mcat-extra-meta');
 
 // Dialogs
 const otherDialog = document.getElementById('other-dialog');
@@ -33,11 +40,14 @@ const otherName = document.getElementById('other-name');
 const otherCredits = document.getElementById('other-credits');
 const otherLoad = document.getElementById('other-load');
 const otherTerm = document.getElementById('other-term');
-const compareDialog = document.getElementById('compare-dialog');
-const compareBody = document.getElementById('compare-body');
+
+const mcatDialog = document.getElementById('mcat-dialog');
+const mcatForm = document.getElementById('mcat-form');
+const mcatHoursInput = document.getElementById('mcat-hours');
+const mcatTermSelect = document.getElementById('mcat-term');
+
 const renamePlanDialog = document.getElementById('rename-plan-dialog');
 const renamePlanInput = document.getElementById('rename-plan-input');
-const importFileInput = document.getElementById('import-file');
 
 function getActivePlan() {
   let plan = plans.find((p) => p.id === activePlanId);
@@ -62,13 +72,33 @@ function saveActivePlan(message = null) {
 }
 
 function resolveItem(item) {
+  if (item.type === 'mcat') {
+    const customHours = item.workload !== null && item.workload !== undefined && item.workload !== ''
+      ? Number(item.workload)
+      : null;
+    const hasHours = Number.isFinite(customHours) && customHours > 0;
+    return {
+      isMcat: true,
+      isOther: false,
+      label: 'MCAT Preparation',
+      sublabel: 'Dedicated exam study block',
+      credits: 0,
+      workload: hasHours ? customHours : 0,
+      hasPendingHours: !hasHours,
+      workloadSource: hasHours ? 'Your estimate' : 'Hrs/wk pending data',
+      isScience: false,
+      isLab: false,
+    };
+  }
   if (item.type === 'other') {
     return {
+      isMcat: false,
       isOther: true,
       label: item.name,
       sublabel: 'Custom course',
       credits: Number(item.credits) || 0,
       workload: Number(item.workload) || 3,
+      hasPendingHours: false,
       workloadSource: 'Custom estimate',
       isScience: false,
       isLab: false,
@@ -77,11 +107,13 @@ function resolveItem(item) {
   const c = getCourse(item.id);
   if (!c) {
     return {
+      isMcat: false,
       isOther: true,
       label: item.id,
       sublabel: 'Unavailable course',
       credits: 0,
       workload: 0,
+      hasPendingHours: false,
       workloadSource: '—',
       isScience: false,
       isLab: false,
@@ -90,42 +122,18 @@ function resolveItem(item) {
   const revStats = summarizeCourseReviews(reviewsByCourse[c.id] || []);
   const hasReviewedHours = revStats.workload !== null;
   return {
+    isMcat: false,
     isOther: false,
     id: c.id,
     label: c.id,
     sublabel: c.title,
     credits: c.credits,
     workload: hasReviewedHours ? Math.round(revStats.workload) : c.illustrativeWorkload,
+    hasPendingHours: false,
     workloadSource: hasReviewedHours ? `Avg of ${revStats.count} review${revStats.count === 1 ? '' : 's'}` : 'Illustrative est.',
     isScience: c.isScience,
     isLab: c.format === 'lab',
   };
-}
-
-function computePlanSummary(plan) {
-  let totalCredits = 0;
-  let totalHours = 0;
-  let peakHours = 0;
-  let peakCredits = 0;
-  let scienceCount = 0;
-  let courseCount = 0;
-
-  for (const term of plan.terms) {
-    let tc = 0;
-    let th = 0;
-    for (const item of term.items) {
-      const d = resolveItem(item);
-      tc += d.credits;
-      th += d.workload;
-      if (d.isScience) scienceCount++;
-      courseCount++;
-    }
-    totalCredits += tc;
-    totalHours += th;
-    peakCredits = Math.max(peakCredits, tc);
-    peakHours = Math.max(peakHours, th);
-  }
-  return { terms: plan.terms.length, courseCount, scienceCount, totalCredits, totalHours, peakCredits, peakHours };
 }
 
 function getAllPlannedCourseIds(plan) {
@@ -140,11 +148,16 @@ function getAllPlannedCourseIds(plan) {
   return counts;
 }
 
+function isMcatInPlan(plan) {
+  return plan.terms.some((t) => t.items.some((i) => i.type === 'mcat'));
+}
+
 function renderPlanSelector() {
   planSelect.innerHTML = plans
     .map((p) => `<option value="${esc(p.id)}"${p.id === activePlanId ? ' selected' : ''}>${esc(p.name)}</option>`)
     .join('');
   deletePlanBtn.disabled = plans.length <= 1;
+  deletePlanBtn.title = plans.length <= 1 ? 'Keep at least one plan' : 'Delete this plan';
 }
 
 function renderTargetTermSelects() {
@@ -153,6 +166,7 @@ function renderTargetTermSelects() {
   const optionsHtml = plan.terms.map((t) => `<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('');
   targetTermSelect.innerHTML = optionsHtml;
   otherTerm.innerHTML = optionsHtml;
+  mcatTermSelect.innerHTML = optionsHtml;
   if (plan.terms.some((t) => t.id === prevTarget)) targetTermSelect.value = prevTarget;
   else if (plan.terms.length) targetTermSelect.value = plan.terms[plan.terms.length - 1].id;
 }
@@ -166,11 +180,23 @@ function renderTerms() {
       const resolved = term.items.map((item) => ({ item, d: resolveItem(item) }));
       const credits = resolved.reduce((s, r) => s + r.d.credits, 0);
       const hours = resolved.reduce((s, r) => s + r.d.workload, 0);
+      const hasPendingMcat = resolved.some((r) => r.d.isMcat && r.d.hasPendingHours);
+      const hasMcat = resolved.some((r) => r.d.isMcat);
       const sciCount = resolved.filter((r) => r.d.isScience && !r.d.isLab).length;
       const labCount = resolved.filter((r) => r.d.isLab).length;
       const loadPct = Math.min(100, Math.round((hours / 28) * 100));
       const loadClass = hours >= 22 ? 'heavy' : hours >= 15 ? 'moderate' : '';
-      const loadLabel = hours === 0 ? 'No courses yet' : hours >= 22 ? 'High est. load' : hours >= 15 ? 'Moderate est. load' : 'Lighter est. load';
+      const loadLabel =
+        hours === 0 && !hasMcat
+          ? 'No courses yet'
+          : hours >= 22
+            ? 'High est. load'
+            : hours >= 15
+              ? 'Moderate est. load'
+              : 'Lighter est. load';
+      const hoursSummary = hasPendingMcat
+        ? (hours > 0 ? `<strong>~${hours} hrs/wk</strong> + MCAT prep` : '<strong>MCAT prep</strong> (hrs pending)')
+        : `<strong>~${hours} hrs/wk</strong> outside class · ${loadLabel}`;
 
       // Helpful non-official planning hints
       const alerts = [];
@@ -180,6 +206,12 @@ function renderTerms() {
         alerts.push({
           type: 'warn',
           text: `Duplicate in plan: ${[...new Set(dupes)].join(', ')} appears more than once (remove if not retaking).`,
+        });
+      }
+      if (hasMcat && credits >= 12) {
+        alerts.push({
+          type: 'info',
+          text: 'Note: Studying for the MCAT alongside a full credit load can be demanding. Official historical load data is pending.',
         });
       }
       // Lab pairing hint
@@ -192,11 +224,6 @@ function renderTerms() {
           });
           break;
         }
-      }
-      // Future historical combination hook
-      const comboInsight = getCourseCombinationInsight(termCourseIds);
-      if (comboInsight) {
-        alerts.push({ type: 'info', text: comboInsight.confounderNote });
       }
 
       return `
@@ -224,7 +251,7 @@ function renderTerms() {
 
           <div class="semester-stats">
             <div class="semester-stats-row tabular">
-              <span><strong>~${hours} hrs/wk</strong> outside class · ${loadLabel}</span>
+              <span>${hoursSummary}</span>
               <span>${sciCount} science lecture${sciCount === 1 ? '' : 's'}${labCount ? ` · ${labCount} lab${labCount === 1 ? '' : 's'}` : ''}</span>
             </div>
             <div class="load-bar" aria-hidden="true">
@@ -239,9 +266,14 @@ function renderTerms() {
           ` : ''}
 
           <div class="dropzone" data-drop-term="${esc(term.id)}">
-            ${resolved.length ? resolved.map(({ item, d }) => `
+            ${resolved.length ? resolved.map(({ item, d }) => {
+              const itemClass = d.isMcat ? 'is-mcat' : d.isOther ? 'is-other' : d.isLab ? 'is-lab' : '';
+              const metaLine = d.isMcat && d.hasPendingHours
+                ? 'Hrs/wk pending data · click pencil to set your own estimate'
+                : `~${d.workload} hrs/wk · ${esc(d.workloadSource)}`;
+              return `
               <div
-                class="planned-item ${d.isOther ? 'is-other' : d.isLab ? 'is-lab' : ''}"
+                class="planned-item ${itemClass}"
                 draggable="true"
                 data-drag-item="${esc(item.uid)}"
                 data-from-term="${esc(term.id)}"
@@ -250,24 +282,29 @@ function renderTerms() {
                 <div class="planned-info">
                   <div class="planned-top">
                     <span class="planned-code">
-                      ${d.isOther
+                      ${(d.isOther || d.isMcat)
                         ? esc(d.label)
                         : `<a href="course.html?id=${encodeURIComponent(d.id)}">${esc(d.label)}</a>`}
                     </span>
-                    <span class="badge badge-neutral tabular" style="padding: 2px 7px; font-size: 0.68rem;">${d.credits} CR</span>
+                    <span class="badge ${d.isMcat ? 'badge-amber' : 'badge-neutral'} tabular" style="padding: 2px 7px; font-size: 0.68rem;">${d.isMcat ? 'Study block' : `${d.credits} CR`}</span>
                   </div>
                   <span class="planned-title">${esc(d.sublabel)}</span>
-                  <div class="planned-meta tabular">~${d.workload} hrs/wk · ${esc(d.workloadSource)}</div>
+                  <div class="planned-meta tabular">${esc(metaLine)}</div>
                 </div>
                 <div class="planned-actions">
                   ${plan.terms.length > 1 ? `
-                    <select class="item-move-select" data-move-item="${esc(item.uid)}" data-from-term="${esc(term.id)}" aria-label="Move ${esc(d.label)} to another semester" style="font-size: 0.72rem; padding: 3px 5px; border: 1px solid var(--line); border-radius: 5px; background: #fff; max-width: 92px;">
+                    <select class="item-move-select" data-move-item="${esc(item.uid)}" data-from-term="${esc(term.id)}" aria-label="Move ${esc(d.label)} to another semester">
                       <option value="">Move…</option>
                       ${plan.terms
                         .filter((_, idx) => idx !== tIdx)
                         .map((other) => `<option value="${esc(other.id)}">${esc(other.label)}</option>`)
                         .join('')}
                     </select>
+                  ` : ''}
+                  ${d.isMcat ? `
+                    <button type="button" class="item-icon-btn" data-edit-mcat="${esc(item.uid)}" data-term="${esc(term.id)}" aria-label="Edit MCAT study hours" title="Set planned weekly hours">
+                      ${icon('edit')}
+                    </button>
                   ` : ''}
                   ${d.isOther ? `
                     <button type="button" class="item-icon-btn" data-edit-item="${esc(item.uid)}" data-term="${esc(term.id)}" aria-label="Edit ${esc(d.label)}" title="Edit custom course">
@@ -277,7 +314,8 @@ function renderTerms() {
                   <button type="button" class="item-icon-btn remove" data-remove-item="${esc(item.uid)}" data-term="${esc(term.id)}" aria-label="Remove ${esc(d.label)}" title="Remove">×</button>
                 </div>
               </div>
-            `).join('') : `
+            `;
+            }).join('') : `
               <div class="dropzone-empty">Drag a course here or click <strong>+</strong> in the course library</div>
             `}
           </div>
@@ -305,7 +343,7 @@ function renderTerms() {
     btn.addEventListener('click', () => {
       const term = plan.terms.find((t) => t.id === btn.dataset.removeTerm);
       if (!term || plan.terms.length <= 1) return;
-      if (term.items.length && !confirm(`Remove "${term.label}" and its ${term.items.length} course(s)?`)) {
+      if (term.items.length && !confirm(`Remove "${term.label}" and its ${term.items.length} item(s)?`)) {
         return;
       }
       const backup = structuredClone(term);
@@ -330,12 +368,13 @@ function renderTerms() {
       const idx = term.items.findIndex((i) => i.uid === btn.dataset.removeItem);
       if (idx < 0) return;
       const [removed] = term.items.splice(idx, 1);
+      const label = removed.type === 'mcat' ? 'MCAT Preparation' : removed.type === 'other' ? removed.name : removed.id;
       saveActivePlan();
-      toast(`Removed ${removed.type === 'other' ? removed.name : removed.id}`, {
+      toast(`Removed ${label}`, {
         actionLabel: 'Undo',
         onAction: () => {
           term.items.splice(idx, 0, removed);
-          saveActivePlan('Course restored');
+          saveActivePlan('Item restored');
         },
       });
     });
@@ -358,7 +397,20 @@ function renderTerms() {
     });
   });
 
-  // Bind move course between semesters via dropdown (keyboard/mobile friendly)
+  // Bind edit MCAT study hours
+  termsHost.querySelectorAll('[data-edit-mcat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const term = plan.terms.find((t) => t.id === btn.dataset.term);
+      const item = term?.items.find((i) => i.uid === btn.dataset.editMcat);
+      if (!item) return;
+      editingMcatRef = { termId: term.id, uid: item.uid };
+      mcatHoursInput.value = item.workload && Number(item.workload) > 0 ? String(item.workload) : '';
+      mcatTermSelect.value = term.id;
+      mcatDialog.showModal();
+    });
+  });
+
+  // Bind move course between semesters via dropdown
   termsHost.querySelectorAll('[data-move-item]').forEach((sel) => {
     sel.addEventListener('change', () => {
       const toTermId = sel.value;
@@ -367,7 +419,7 @@ function renderTerms() {
     });
   });
 
-  // Bind drag start on planned items (drag between semesters!)
+  // Bind drag start on planned items
   termsHost.querySelectorAll('[data-drag-item]').forEach((el) => {
     el.addEventListener('dragstart', (e) => {
       e.dataTransfer.setData(
@@ -393,32 +445,13 @@ function renderTerms() {
       try {
         const payload = JSON.parse(raw);
         if (payload.kind === 'add') addCourseToTerm(payload.courseId, zone.dataset.dropTerm);
+        else if (payload.kind === 'add-mcat') addMcatToTerm(zone.dataset.dropTerm);
         else if (payload.kind === 'move') moveItemBetweenTerms(payload.fromTerm, zone.dataset.dropTerm, payload.uid);
       } catch {
         if (raw.startsWith('course:')) addCourseToTerm(raw.slice(7), zone.dataset.dropTerm);
       }
     });
   });
-}
-
-function renderInsights() {
-  const plan = getActivePlan();
-  const sum = computePlanSummary(plan);
-  insightsHost.innerHTML = `
-    <div class="panel-header" style="margin-bottom: 4px;">
-      <h3>Plan Summary &amp; Combination Insights</h3>
-      <span class="badge badge-amber">Historical module planned</span>
-    </div>
-    <p>
-      Hours shown use approved student reviews when available, or clearly marked illustrative defaults otherwise.
-      Historical GPA/withdrawal combination insights will appear here once university-approved data is authorized.
-    </p>
-    <div class="insights-metrics tabular">
-      <div class="insights-metric"><strong>${sum.totalCredits}</strong><span>Total credits</span></div>
-      <div class="insights-metric"><strong>${sum.scienceCount}</strong><span>Science courses</span></div>
-      <div class="insights-metric"><strong>~${sum.peakHours}h</strong><span>Peak term hrs/wk</span></div>
-    </div>
-  `;
 }
 
 function renderLibrary() {
@@ -446,6 +479,12 @@ function renderLibrary() {
 
   const plan = getActivePlan();
   const plannedCounts = getAllPlannedCourseIds(plan);
+  const mcatAdded = isMcatInPlan(plan);
+
+  mcatExtraCard.classList.toggle('in-plan', mcatAdded);
+  mcatExtraMeta.innerHTML = mcatAdded
+    ? '<span>Hrs/wk pending data</span><span class="badge badge-amber" style="padding: 1px 6px; font-size: 0.65rem;">Added</span>'
+    : '<span>Hrs/wk pending data</span>';
 
   const list = COURSES.filter((c) => {
     if (!q) return c.subject === activeCategory;
@@ -453,8 +492,8 @@ function renderLibrary() {
   });
 
   libCount.textContent = q
-    ? `${list.length} match${list.length === 1 ? '' : 'es'} across all categories`
-    : `${list.length} course${list.length === 1 ? '' : 's'} in ${SUBJECTS[activeCategory]?.name}`;
+    ? `${list.length} match${list.length === 1 ? '' : 'es'}`
+    : `${list.length} course${list.length === 1 ? '' : 's'}`;
 
   libGrid.innerHTML = list.length
     ? list
@@ -501,7 +540,6 @@ function renderAll() {
   renderPlanSelector();
   renderTargetTermSelects();
   renderTerms();
-  renderInsights();
   renderLibrary();
 }
 
@@ -518,6 +556,18 @@ function addCourseToTerm(courseId, termId) {
   saveActivePlan(`Added ${course.id} to ${term.label}`);
 }
 
+function addMcatToTerm(termId) {
+  const plan = getActivePlan();
+  const term = plan.terms.find((t) => t.id === termId) || plan.terms[0];
+  if (!term) return;
+  if (term.items.some((i) => i.type === 'mcat')) {
+    toast(`MCAT Preparation is already in ${term.label}`, { variant: 'warn' });
+    return;
+  }
+  term.items.push({ uid: PlanService.makeId('item'), type: 'mcat', workload: null });
+  saveActivePlan(`Added MCAT Preparation to ${term.label}`);
+}
+
 function moveItemBetweenTerms(fromTermId, toTermId, uid) {
   if (fromTermId === toTermId) return;
   const plan = getActivePlan();
@@ -532,11 +582,16 @@ function moveItemBetweenTerms(fromTermId, toTermId, uid) {
     toast(`${item.id} is already in ${to.label}`, { variant: 'warn' });
     return;
   }
+  if (item.type === 'mcat' && to.items.some((i) => i.type === 'mcat')) {
+    from.items.splice(idx, 0, item);
+    toast(`MCAT Preparation is already in ${to.label}`, { variant: 'warn' });
+    return;
+  }
   to.items.push(item);
   saveActivePlan(`Moved to ${to.label}`);
 }
 
-/* Wire Toolbar Controls */
+/* Wire Toolbar & Library Extra Controls */
 planSelect.addEventListener('change', () => {
   activePlanId = planSelect.value;
   PlanService.setActiveId(activePlanId);
@@ -553,6 +608,42 @@ document.getElementById('btn-add-semester').addEventListener('click', () => {
   plan.terms.push(newTerm);
   saveActivePlan(`Added ${newTerm.label}`);
   targetTermSelect.value = newTerm.id;
+});
+
+mcatExtraCard.addEventListener('dragstart', (e) => {
+  e.dataTransfer.setData('text/plain', JSON.stringify({ kind: 'add-mcat' }));
+  e.dataTransfer.effectAllowed = 'copy';
+});
+
+document.getElementById('btn-add-mcat').addEventListener('click', () => {
+  addMcatToTerm(targetTermSelect.value);
+});
+
+mcatForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!editingMcatRef) return;
+  const raw = mcatHoursInput.value.trim();
+  const workload = raw === '' ? null : Number(raw);
+  if (workload !== null && (!Number.isFinite(workload) || workload < 0 || workload > 60)) return;
+  const plan = getActivePlan();
+  const oldTerm = plan.terms.find((t) => t.id === editingMcatRef.termId);
+  const idx = oldTerm?.items.findIndex((i) => i.uid === editingMcatRef.uid) ?? -1;
+  const targetId = mcatTermSelect.value;
+  if (oldTerm && idx >= 0) {
+    const updated = { ...oldTerm.items[idx], workload: workload && workload > 0 ? workload : null };
+    if (targetId === oldTerm.id) {
+      oldTerm.items[idx] = updated;
+    } else {
+      const target = plan.terms.find((t) => t.id === targetId);
+      if (target && !target.items.some((i) => i.type === 'mcat')) {
+        oldTerm.items.splice(idx, 1);
+        target.items.push(updated);
+      }
+    }
+  }
+  editingMcatRef = null;
+  mcatDialog.close();
+  saveActivePlan('Updated MCAT Preparation');
 });
 
 document.getElementById('btn-add-other').addEventListener('click', () => {
@@ -634,55 +725,7 @@ deletePlanBtn.addEventListener('click', () => {
   toast(`Deleted "${current.name}"`);
 });
 
-document.getElementById('btn-compare').addEventListener('click', () => {
-  compareBody.innerHTML = plans
-    .map((p) => {
-      const s = computePlanSummary(p);
-      return `
-        <tr>
-          <td><strong>${esc(p.name)}</strong>${p.id === activePlanId ? ' <span class="badge badge-blue">Active</span>' : ''}</td>
-          <td class="tabular">${s.terms}</td>
-          <td class="tabular">${s.totalCredits}</td>
-          <td class="tabular">${s.scienceCount}</td>
-          <td class="tabular">~${s.totalHours}h</td>
-          <td class="tabular">~${s.peakHours}h</td>
-        </tr>
-      `;
-    })
-    .join('');
-  compareDialog.showModal();
-});
-
 document.getElementById('btn-print').addEventListener('click', () => window.print());
-
-document.getElementById('btn-export').addEventListener('click', () => {
-  const plan = getActivePlan();
-  const blob = new Blob([JSON.stringify(plan, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `${plan.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'semester-plan'}.json`;
-  a.click();
-  URL.revokeObjectURL(a.href);
-  toast('Exported plan JSON', { variant: 'success' });
-});
-
-document.getElementById('btn-import').addEventListener('click', () => importFileInput.click());
-importFileInput.addEventListener('change', async () => {
-  const file = importFileInput.files?.[0];
-  importFileInput.value = '';
-  if (!file) return;
-  try {
-    const parsed = JSON.parse(await file.text());
-    if (!parsed || !Array.isArray(parsed.terms)) throw new Error('Invalid format');
-    const created = PlanService.create(parsed.name || 'Imported Plan', parsed.terms);
-    plans = PlanService.getAll();
-    activePlanId = created.id;
-    renderAll();
-    toast(`Imported "${created.name}"`, { variant: 'success' });
-  } catch {
-    toast('Could not import file — please select a valid exported plan JSON.', { variant: 'warn' });
-  }
-});
 
 // Close buttons for dialogs
 document.querySelectorAll('[data-close-dialog]').forEach((btn) => {

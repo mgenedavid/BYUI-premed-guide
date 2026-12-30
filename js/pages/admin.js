@@ -1,4 +1,4 @@
-import { initLayout, esc, icon, toast } from '../components/layout.js';
+import { initLayout, esc, icon, toast } from '../components/layout.js?v=5.3';
 import { ReviewService } from '../services/store.js';
 
 initLayout('');

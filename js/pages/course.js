@@ -1,4 +1,4 @@
-import { initLayout, esc, icon, toast } from '../components/layout.js';
+import { initLayout, esc, icon, toast } from '../components/layout.js?v=5.3';
 import { getCourse, getMcatClass, getRelatedCourses } from '../data/courses.js';
 import { getHistoricalCourseProfile, getRecommendedPrep } from '../data/analytics-schema.js';
 import { ReviewService, PlanService, summarizeCourseReviews } from '../services/store.js';

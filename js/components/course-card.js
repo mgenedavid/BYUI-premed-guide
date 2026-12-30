@@ -3,7 +3,7 @@
  * Clearly distinguishes approved student review metrics from zero-review state.
  */
 
-import { esc } from './layout.js';
+import { esc } from './layout.js?v=5.3';
 import { getMcatClass } from '../data/courses.js';
 import { summarizeCourseReviews } from '../services/store.js';
 

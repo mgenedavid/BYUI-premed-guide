@@ -75,13 +75,7 @@ export function initLayout(activePage = '') {
     navHost.innerHTML = `
       <header class="topbar" id="site-header">
         <div class="topbar-inner">
-          <a class="brand" href="index.html" aria-label="BYUI Pre-Med Course Guide home">
-            <span class="brandmark" aria-hidden="true">P</span>
-            <span class="brand-label">
-              <span>BYUI Pre-Med</span>
-              <small>Course Guide</small>
-            </span>
-          </a>
+          <a class="brand" href="index.html">BYUI Pre-Med Course Guide</a>
           <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
             ${icon('menu')}
             <span>Menu</span>
